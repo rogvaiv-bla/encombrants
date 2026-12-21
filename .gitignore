@@ -15,3 +15,7 @@ logs/
 # Sources HACS contenant des clés d’API tierces (bloquées par GitHub) — gardées en local
 hacs_waste_collection_schedule-master/custom_components/waste_collection_schedule/waste_collection_schedule/source/dunedin_govt_nz.py
 hacs_waste_collection_schedule-master/custom_components/waste_collection_schedule/waste_collection_schedule/source/codc_govt_nz.py
+
+# Copie du site GPSEO (contenu protégé) — gardée en local comme référence, jamais publiée
+Accueil _ GPSEO.html
+Accueil _ GPSEO_files/

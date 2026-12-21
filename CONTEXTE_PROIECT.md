@@ -91,7 +91,7 @@ O pagină web cu **harta interactivă a celor 73 de comune GPSEO** (Grand Paris 
 - Online, butonul „↻ Mettre à jour” nu apare (nu există `server.py`). Actualizarea se face prin **GitHub Actions** (`.github/workflows/refresh-data.yml`): în fiecare luni la 05:00 UTC sau manual (Actions → „Mise à jour des données” → Run workflow). Workflow-ul rulează `refresh_data.py --streets`, commitează datele noi, iar Vercel republică automat. Jurnalul fiecărei rulări e disponibil ca artefact `pipeline-log`.
 - `requirements.txt`: dependențele pipeline-ului (`requests`, `python-dateutil`).
 - `mentions-legales.html`: **de completat** editorul și contactul (marcate „À compléter”) înainte de publicare.
-- Repo-ul GitHub trebuie să rămână **privat** cât timp conține copia site-ului GPSEO (`Accueil _ GPSEO*`), care e conținutul lor.
+- Repo-ul GitHub e **public**. Copia site-ului GPSEO (`Accueil _ GPSEO*`, conținutul lor) și două surse HACS cu chei API (dunedin/codc_govt_nz) sunt în `.gitignore`: rămân doar local, ca referință.
 
 ## Întreținere
 - Online, actualizarea e automată (GitHub Actions, săptămânal). Local: `refresh_data.py` sau butonul din pagină. Verifică în ianuarie că au apărut regulile noului an.
