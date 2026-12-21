@@ -2009,6 +2009,9 @@
       });
 
       document.addEventListener("click", (event) => {
+        // A button that re-rendered its own panel (e.g. "Voir toutes les dates")
+        // is no longer in the page by now: that click was inside, not outside.
+        if (!event.target.isConnected) return;
         if (!event.target.closest("#address-search")) hideSuggestions();
         if (!event.target.closest("#address-search, #sector-panel, #map")) closePanel();
       });
