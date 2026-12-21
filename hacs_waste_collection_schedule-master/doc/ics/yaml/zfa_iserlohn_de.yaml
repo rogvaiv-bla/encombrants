@@ -1,0 +1,14 @@
+---
+title: ZfA Iserlohn
+url: https://www.zfa-iserlohn.de
+howto:
+  en: |
+    - Go to <https://www.zfa-iserlohn.de/> and select your municipality.
+    - Click on `Leerungstermine`
+    - Right-click on `Leerungstermine 20xx als Kaldender-Datei (ICS-Format)` and copy link address.
+    - Use this link as the `url` parameter.
+test_cases:
+  Menden, Bahnstrasse:
+    url: https://www.zfa-iserlohn.de/kalender_75e408a534610f9326bd4edd4956abbb.ics
+  Iserlohn, Bahnhofsplatz:
+    url: https://www.zfa-iserlohn.de/kalender_8592ee817bbd0298caa04766b9925484.ics

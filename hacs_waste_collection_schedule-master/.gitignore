@@ -1,0 +1,20 @@
+__pycache__
+*.swp
+*.swo
+.vscode/
+.mypy_cache/
+venv/
+custom_components/waste_collection_schedule/waste_collection_schedule/test/secrets.yaml
+.DS_Store
+.venv/
+.idea/
+.python-version
+.devcontainer/devcontainer-lock.json
+
+# Per-user Claude Code state (personal permissions, personal hooks, internal worktree state).
+# Tracked agents, commands, and project-shared settings live under .claude/.
+.claude/settings.local.json
+.claude/worktrees/
+
+# Personal overrides on top of the tracked CLAUDE.md.
+CLAUDE.local.md

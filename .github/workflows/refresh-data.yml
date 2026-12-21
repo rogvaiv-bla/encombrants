@@ -1,0 +1,58 @@
+# Mise à jour automatique des calendriers (API Publidata / GPSEO).
+# Chaque lundi, ou à la demande (onglet Actions > "Mise à jour des données" > Run workflow).
+# Si les données changent, elles sont commitées : Vercel republie alors le site tout seul.
+# Le journal de chaque exécution est disponible en artefact "pipeline-log" (30 jours).
+name: Mise à jour des données
+
+on:
+  schedule:
+    - cron: "0 5 * * 1" # lundi 05:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt
+
+      - name: Mettre à jour les données
+        run: python refresh_data.py --streets
+        env:
+          LOG_LEVEL: INFO
+
+      - name: Journal de l'exécution
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pipeline-log
+          path: logs/pipeline.log
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Commiter les nouvelles données
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add gpseo_encombrants_summary.json sector_catalog.json sector_catalog.js sector_street_examples.json sector_street_examples.js
+          if git diff --cached --quiet; then
+            echo "Aucun changement."
+            exit 0
+          fi
+          git commit -m "Données : mise à jour automatique du $(date -u +%F)"
+          git push

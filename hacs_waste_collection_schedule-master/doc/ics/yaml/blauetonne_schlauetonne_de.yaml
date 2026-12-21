@@ -1,0 +1,14 @@
+---
+title: Blaue Tonne - Schlaue Tonne
+url: https://www.blauetonne-schlauetonne.de/
+howto:
+  en: |
+    - Go to <https://www.blauetonne-schlauetonne.de/abfuhrkalender> and select your location.
+    - Right-click on `iCal Download` link and copy link address.
+    - Use this link as the `url` parameter.
+    - Replace the year in the url with `{%Y}`.
+test_cases:
+  Altlußheim:
+    url: https://www.blauetonne-schlauetonne.de/abfuhrkalender/{%Y}/altlussheim-altlussheim-1668.ics
+  Bruchsal Untergrombach:
+    url: https://www.blauetonne-schlauetonne.de/abfuhrkalender/{%Y}/bruchsal-untergrombach-244.ics

@@ -1,0 +1,4 @@
+# Dependencies of the data pipeline (refresh_data.py and the scripts it runs).
+# The web page itself has no dependency.
+requests>=2.31
+python-dateutil>=2.8

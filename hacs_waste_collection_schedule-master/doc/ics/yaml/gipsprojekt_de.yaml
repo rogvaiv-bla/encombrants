@@ -1,0 +1,33 @@
+---
+title: Gipsprojekt
+url: https://www.gipsprojekt.de/
+howto:
+  en: |
+    - Go to the collection schedule URL of your service provider (like <https://www.stadtwerke-speyer.de/muellkalender>) and click on your location/street.
+    - Right-click the "Im iCalendar-Format abonnieren/speichern" link on the bottom half of the page and copy the URL.
+    - Use this URL as the `url` parameter
+    - Check the URL for any year. In the case of Speyer, it is the case in the `Abfuhrkalender` and `Jahr` argument. Replace it with `{%Y}` as seen in the example configuration. This way the year will be automatically updated.
+  de: |
+    - Geh auf die Webseite der entsprechenden Region (für Speyer z. B. <https://www.stadtwerke-speyer.de/muellkalender>) und wähle die passende Region/Straße aus.
+    - Suche den "Im iCalendar-Format abonnieren/speichern"-Link im unteren Teil der Webseite und mache darauf einen Rechtsklick. Kopiere nun die URL.
+    - Nutze diese URL als `url`-Parameter.
+    - Prüfe die URL auf Jahreszahlen. Diese findest du im Beispiel von Speyer in den `Abfuhrkalender`- und `Jahr`-Parametern. Ersetze sie durch `{%Y}`, wie im Beispiel zu sehen. Dies ermöglicht eine automatische Anpassung des abgerufenen Jahres. Ein manueller Eingriff ist an Silvester dadurch nicht nötig.
+description: |
+  Known to work with:
+
+  | Region | URL |
+  | ------ | --- |
+  | Stadtwerke Speyer | <https://www.stadtwerke-speyer.de/muellkalender> |
+  | Stadtwerke Aschaffenburg | <https://www.stwab.de/Abfall-Stadtreinigung/Muellabfuhr/Abfuhrtermine-und-Bezirk/> |
+extra_info:
+  - title: Stadtwerke Speyer
+    url: https://www.stadtwerke-speyer.de/muellkalender
+    country: de
+  - title: Stadtwerke Aschaffenburg
+    url: https://www.stwab.de/Abfall-Stadtreinigung/Muellabfuhr/Abfuhrtermine-und-Bezirk/
+    country: de
+test_cases:
+  Speyer, Schnaudigelweg (Abfallgebiet Hellgrün):
+    url: https://www.stadtwerke-speyer.de/speyerGips/Gips?SessionMandant=Speyer&Anwendung=Abfuhrkalender&Methode=TermineAnzeigenICS&Mandant=Speyer&Abfuhrkalender=Speyer{%Y}&Bezirk_ID=22&Jahr={%Y}
+  Aschaffenburg, Schillerstraße (bis Hs.Nrn. 108):
+    url: https://www.stwab.de/aschaffenburgGips/Gips?SessionMandant=Aschaffenburg&Anwendung=Abfuhrkalender&Methode=TermineAnzeigenICS&Mandant=Aschaffenburg&Abfuhrkalender=Aschaffenburg&Bezirk_ID=1647&Jahr={%Y}

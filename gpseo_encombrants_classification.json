@@ -1,0 +1,985 @@
+{
+  "communes": [
+    {
+      "id": "villennes",
+      "name": "Villennes-sur-Seine",
+      "insee": "78672",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - VIL.indi.SectA - #70317 (Jan, Apr, Jul, Oct Tu [2] 05:00-12:00)",
+          "opening_hours": "Jan,Apr,Jul,Oct Tu[2] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "vert",
+      "name": "Vert",
+      "insee": "78647",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - VER - #10777 (Jan, Apr, Jul, Oct We [2] 05:00-12:00)",
+          "opening_hours": "Jan,Apr,Jul,Oct We[2] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "vernouillet",
+      "name": "Vernouillet",
+      "insee": "78643",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - VEN.indi - #114741 (Mar, Jun, Sep, Dec Tu [3] 05:00-12:00)",
+          "opening_hours": "Mar,Jun,Sep,Dec Tu[3] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "verneuil",
+      "name": "Verneuil-sur-Seine",
+      "insee": "78642",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - VSS.coll_avec_DV - #124351 (Tu [4] 05:00-12:00)",
+          "opening_hours": "Tu[4] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "vaux",
+      "name": "Vaux-sur-Seine",
+      "insee": "78638",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - VAU.indi - #92727 (Mar, Jun, Sep, Dec Tu [2] 05:00-12:00)",
+          "opening_hours": "Mar,Jun,Sep,Dec Tu[2] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "triel",
+      "name": "Triel-sur-Seine",
+      "insee": "78624",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - TRI.indi.SectE1 - #146753 (Jan, Apr, Jul, Oct Fr [3] 05:00-12:00)",
+          "opening_hours": "Oct Fr[3] 05:00-12:00; Jul Fr[3] 05:00-12:00; Apr Fr[3] 05:00-12:00; Jan Fr[3] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "tessancourt",
+      "name": "Tessancourt-sur-Aubette",
+      "insee": "78609",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - TSA - #39108 (Feb, May, Aug, Nov Tu [3] 05:00-12:00)",
+          "opening_hours": "Feb,May,Aug,Nov Tu[3] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "soindres",
+      "name": "Soindres",
+      "insee": "78597",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - SOI - #10755 (Feb, May, Aug, Nov Fr [1] 05:00-12:00)",
+          "opening_hours": "Feb,May,Aug,Nov Fr[1] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "st-martin",
+      "name": "St-Martin-La-Garenne",
+      "insee": "78567",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - SMG - #52645 (Jan, Apr, Jul, Oct Fr [4] 05:00-12:00)",
+          "opening_hours": "Jan,Apr,Jul,Oct Fr[4] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "sailly",
+      "name": "Sailly",
+      "insee": "78536",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - SAI - #10744 (Feb, May, Aug, Nov Mo [2] 05:00-12:00)",
+          "opening_hours": "Feb,May,Aug,Nov Mo[2] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "rosny",
+      "name": "Rosny-sur-Seine",
+      "insee": "78531",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - RSS - #20407 (Mar, Jun, Sep, Dec Mo [2] 05:00-12:00)",
+          "opening_hours": "Mar,Jun,Sep,Dec Mo[2] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "rolleboise",
+      "name": "Rolleboise",
+      "insee": "78528",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - ROL - #10750 (Mar, Jun, Sep, Dec Tu [2] 05:00-12:00)",
+          "opening_hours": "Mar,Jun,Sep,Dec Tu[2] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "porcheville",
+      "name": "Porcheville",
+      "insee": "78501",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - POR - #118745 (Mar, Jun, Sep, Dec Tu [4] 05:00-12:00)",
+          "opening_hours": "Mar,Jun,Sep,Dec Tu[4] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "poissy",
+      "name": "Poissy",
+      "insee": "78498",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - POI.coll.SectA1.BAV - #57452 (Tu  [3] 05:00-12:00)",
+          "opening_hours": "Tu[3] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "perdreauville",
+      "name": "Perdreauville",
+      "insee": "78484",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - PER - #10759 (Feb, May, Aug, Nov We [2] 05:00-12:00)",
+          "opening_hours": "Nov We[2] 05:00-12:00; Aug We[2] 05:00-12:00; May We[2] 05:00-12:00; Feb We[2] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "orgeval",
+      "name": "Orgeval",
+      "insee": "78466",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - ORG.indi.SectA - #39444 (Jan, Apr, Jul, Oct Th [2] 05:00-12:00)",
+          "opening_hours": "Jan,Apr,Jul,Oct Th[2] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "oinville",
+      "name": "Oinville-sur-Montcient",
+      "insee": "78460",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - OSM - #61898 (Jan, Apr, Jul, Oct Tu [1] 05:00-12:00; 2026 Apr 7 off; 2026 Apr 8 05:00-12:00)",
+          "opening_hours": "Jan,Apr,Jul,Oct Tu[1] 05:00-12:00; 2026 Apr 08 05:00-12:00; 2026 Apr 07 off \"Fermeture\""
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "nezel",
+      "name": "Nezel",
+      "insee": "78451",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - NEZ - #39031 (Mar, Jun, Sep, Dec Th [4] 05:00-12:00)",
+          "opening_hours": "Mar,Jun,Sep,Dec Th[4] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "mousseaux",
+      "name": "Mousseaux-sur-Seine",
+      "insee": "78437",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - MOU - #14766 (Mar, Jun, Sep, Dec Tu [2] 05:00-12:00)",
+          "opening_hours": "Mar,Jun,Sep,Dec Tu[2] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "morainvilliers",
+      "name": "Morainvilliers",
+      "insee": "78431",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - MOR - #110337 (Mar, Jun, Sep, Dec Mo [4] 05:00-12:00)",
+          "opening_hours": "Dec Mo[4] 05:00-12:00; Sep Mo[4] 05:00-12:00; Jun Mo[4] 05:00-12:00; Mar Mo[4] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "montalet",
+      "name": "Montalet-le-Bois",
+      "insee": "78416",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - MLB - #61897 (Feb, May, Aug, Nov Mo [2] 05:00-12:00)",
+          "opening_hours": "Feb,May,Aug,Nov Mo[2] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "mezy",
+      "name": "Mézy-sur-Seine",
+      "insee": "78403",
+      "classification": "sectorise",
+      "enc_single_services": [],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "mezieres",
+      "name": "Mézières-sur-Seine",
+      "insee": "78402",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - MSS - #75108 (Mar, Jun, Sep, Dec Mo [3] 05:00-12:00)",
+          "opening_hours": "Dec Mo[3] 05:00-12:00; Sep Mo[3] 05:00-12:00; Jun Mo[3] 05:00-12:00; Mar Mo[3] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "meulan",
+      "name": "Meulan-en-Yvelines",
+      "insee": "78401",
+      "classification": "sectorise",
+      "enc_single_services": [],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "mericourt",
+      "name": "Mericourt",
+      "insee": "78391",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - MER - #10752 (Mar, Jun, Sep, Dec Tu [2] 05:00-12:00)",
+          "opening_hours": "Mar,Jun,Sep,Dec Tu[2] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "medan",
+      "name": "Medan",
+      "insee": "78384",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - MED - #39099 (Mar, Jun, Sep, Dec Mo [4] 05:00-12:00)",
+          "opening_hours": "Mar,Jun,Sep,Dec Mo[4] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "mantes-la-ville",
+      "name": "Mantes-la-Ville",
+      "insee": "78362",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - MLV.indi.SectB - #101130 (Jan, Apr, Jul, Oct Tu [3] 05:00-12:00)",
+          "opening_hours": "Jan,Apr,Jul,Oct Tu[3] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "mantes-la-jolie",
+      "name": "Mantes-la-Jolie",
+      "insee": "78361",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - MLJ.indi.SectD - #139153 (Feb, May, Aug, Nov We [3] 05:00-12:00)",
+          "opening_hours": "Feb,May,Aug,Nov We[3] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "magnanville",
+      "name": "Magnanville",
+      "insee": "78354",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - MAG - #11982 (Feb, May, Aug, Nov Mo [1] 05:00-12:00)",
+          "opening_hours": "Feb,May,Aug,Nov Mo[1] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "limay",
+      "name": "Limay",
+      "insee": "78335",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - LIM.coll.SectE_F_G - #15977 (We [2] 05:00-12:00)",
+          "opening_hours": "We[2] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "les-mureaux",
+      "name": "Les-Mureaux",
+      "insee": "78440",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - LMX.coll.SectF_CV - #39122 (Th [3] 05:00-12:00)",
+          "opening_hours": "Th[3] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "les-alluets",
+      "name": "Les-Alluets-le-Roi",
+      "insee": "78010",
+      "classification": "sectorise",
+      "enc_single_services": [],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "le-tertre",
+      "name": "Le-Tertre-St-Denis",
+      "insee": "78608",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - LTS - #10758 (Feb, May, Aug, Nov Fr [1] 05:00-12:00)",
+          "opening_hours": "Feb,May,Aug,Nov Fr[1] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "lainville",
+      "name": "Lainville-En-Vexin",
+      "insee": "78329",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - LEV - #20408 (Feb, May, Aug, Nov Mo [2] 05:00-12:00)",
+          "opening_hours": "Feb,May,Aug,Nov Mo[2] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "la-falaise",
+      "name": "La Falaise",
+      "insee": "78230",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - LAF - #39125 (Jan, Apr, Jul, Oct Tu [3] 05:00-12:00)",
+          "opening_hours": "Jan,Apr,Jul,Oct Tu[3] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "juziers",
+      "name": "Juziers",
+      "insee": "78327",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - JUZ - #39127 (Feb, May, Aug, Nov Mo [4] 05:00-12:00)",
+          "opening_hours": "Feb,May,Aug,Nov Mo[4] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "jumeauville",
+      "name": "Jumeauville",
+      "insee": "78325",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - JUM - #10760 (Mar, Jun, Sep, Dec Mo [1] 05:00-12:00)",
+          "opening_hours": "Mar,Jun,Sep,Dec Mo[1] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "jouy",
+      "name": "Jouy-Mauvoisin",
+      "insee": "78324",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - JOU - #10753 (Feb, May, Aug, Nov We [2] 05:00-12:00)",
+          "opening_hours": "Feb,May,Aug,Nov We[2] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "jambville",
+      "name": "Jambville",
+      "insee": "78317",
+      "classification": "sectorise",
+      "enc_single_services": [],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "issou",
+      "name": "Issou",
+      "insee": "78314",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - ISS.sectA - #11570 (Feb, May, Aug, Nov Tu [3] 05:00-12:00)",
+          "opening_hours": "Feb,May,Aug,Nov Tu[3] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "hargeville",
+      "name": "Hargeville",
+      "insee": "78300",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - HAG - #10770 (Mar, Jun, Sep, Dec Mo [1] 05:00-12:00)",
+          "opening_hours": "Mar,Jun,Sep,Dec Mo[1] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "hardricourt",
+      "name": "Hardricourt",
+      "insee": "78299",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - HAR - #118744 (Feb, May, Aug, Nov We [4] 05:00-12:00)",
+          "opening_hours": "Feb,May,Aug,Nov We[4] 05:00-12:00"
+        },
+        {
+          "name": "Secteur ENC - HAR - #118743 (Feb, May, Aug, Nov We [4] 05:00-12:00)",
+          "opening_hours": "Feb,May,Aug,Nov We[4] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "guitrancourt",
+      "name": "Guitrancourt",
+      "insee": "78296",
+      "classification": "sectorise",
+      "enc_single_services": [],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "guerville",
+      "name": "Guerville",
+      "insee": "78291",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - GUE - #75915 (Jan, Apr, Jul, Oct Mo [3] 05:00-12:00)",
+          "opening_hours": "Jan,Apr,Jul,Oct Mo[3] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "guernes",
+      "name": "Guernes",
+      "insee": "78290",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - GUR - #111938 (Jan, Apr, Jul, Oct We [4] 05:00-12:00)",
+          "opening_hours": "Jan,Apr,Jul,Oct We[4] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "goussonville",
+      "name": "Goussonville",
+      "insee": "78281",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - GOU - #10779 (Mar, Jun, Sep, Dec Mo [1] 05:00-12:00)",
+          "opening_hours": "Mar,Jun,Sep,Dec Mo[1] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "gargenville",
+      "name": "Gargenville",
+      "insee": "78267",
+      "classification": "sectorise",
+      "enc_single_services": [],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "gaillon",
+      "name": "Gaillon-sur-Montcient",
+      "insee": "78261",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - GSM - #39652 (Feb, May, Aug, Nov Tu [3] 05:00-12:00)",
+          "opening_hours": "Feb,May,Aug,Nov Tu[3] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "fontenay-st-pere",
+      "name": "Fontenay-St-Père",
+      "insee": "78246",
+      "classification": "sectorise",
+      "enc_single_services": [],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "fontenay-mauvoisin",
+      "name": "Fontenay-Mauvoisin",
+      "insee": "78245",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - FOM - #10771 (Feb, May, Aug, Nov We [2] 05:00-12:00)",
+          "opening_hours": "Feb,May,Aug,Nov We[2] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "follainville",
+      "name": "Follainville-Dennemont",
+      "insee": "78239",
+      "classification": "sectorise",
+      "enc_single_services": [],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "flins",
+      "name": "Flins-sur-Seine",
+      "insee": "78238",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - FSS - #39291 (Feb, May, Aug, Nov Tu [2] 05:00-12:00)",
+          "opening_hours": "Feb,May,Aug,Nov Tu[2] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "flacourt",
+      "name": "Flacourt",
+      "insee": "78234",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - FLA - #10774 (Feb, May, Aug, Nov Fr [1] 05:00-12:00)",
+          "opening_hours": "Feb,May,Aug,Nov Fr[1] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "favrieux",
+      "name": "Favrieux",
+      "insee": "78231",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - FAV - #10757 (Feb, May, Aug, Nov Fr [1] 05:00-12:00)",
+          "opening_hours": "Feb,May,Aug,Nov Fr[1] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "evecquemont",
+      "name": "Évecquemont",
+      "insee": "78227",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - EVE - #39666 (Jan, Apr, Jul, Oct Fr [2] 05:00-12:00)",
+          "opening_hours": "Jan,Apr,Jul,Oct Fr[2] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "epone",
+      "name": "Épône",
+      "insee": "78217",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - EPO.indi.SectA - #77520 (Jan, Apr, Jul, Oct Mo [4] 05:00-12:00)",
+          "opening_hours": "Jan,Apr,Jul,Oct Mo[4] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "ecquevilly",
+      "name": "Ecquevilly",
+      "insee": "78206",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - ECQ.indi - #144353 (Mar, Jun, Sep, Dec Tu [1] 05:00-12:00)",
+          "opening_hours": "Mar,Jun,Sep,Dec Tu[1] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "drocourt",
+      "name": "Drocourt",
+      "insee": "78202",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - DRO - #10748 (Feb, May, Aug, Nov Mo [2] 05:00-12:00)",
+          "opening_hours": "Feb,May,Aug,Nov Mo[2] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "conflans",
+      "name": "Conflans-Ste-Honorine",
+      "insee": "78172",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - CSH.indi.SectA - #103131 (Jan, Apr, Jul, Oct Th [1] 05:00-12:00; 2026 Jan 1 off; 2026 Jan 7 05:00-12:00)",
+          "opening_hours": "Jan,Apr,Jul,Oct Th[1] 05:00-12:00; 2026 Jan 07 05:00-12:00; 2026 Jan 01 off \"Fermeture\""
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "chapet",
+      "name": "Chapet",
+      "insee": "78140",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - CHA - #39070 (Feb, May, Aug, Nov Th [4] 05:00-12:00)",
+          "opening_hours": "Feb,May,Aug,Nov Th[4] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "chanteloup",
+      "name": "Chanteloup-les-Vignes",
+      "insee": "78138",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - CLV.indi.SectC - #121549 (Feb, May, Sep, Nov Tu [3] 05:00-12:00)",
+          "opening_hours": "Feb,May,Sep,Nov Tu[3] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "carrieres",
+      "name": "Carrières-sous-Poissy",
+      "insee": "78123",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - CSP.coll.SectA - #40532 (We [2] 05:00-12:00)",
+          "opening_hours": "We[2] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "buchelay",
+      "name": "Buchelay",
+      "insee": "78118",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - BUC - #119949 (Mar, Jun, Sep, Dec Tu [3] 05:00-12:00)",
+          "opening_hours": "Mar,Jun,Sep,Dec Tu[3] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "brueil-vexin",
+      "name": "Brueil-en-Vexin",
+      "insee": "78113",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - BEV - #10768 (Feb, May, Aug, Nov Mo [2] 05:00-12:00)",
+          "opening_hours": "Feb,May,Aug,Nov Mo[2] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "breuil-bois",
+      "name": "Breuil-Bois-Robert",
+      "insee": "78104",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - BBR - #10756 (Mar, Jun, Sep, Dec Tu [1] 05:00-12:00)",
+          "opening_hours": "Mar,Jun,Sep,Dec Tu[1] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "bouafle",
+      "name": "Bouafle",
+      "insee": "78090",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - BOU - #50246 (Feb, May, Aug, Nov Fr [2] 05:00-12:00)",
+          "opening_hours": "Feb,May,Aug,Nov Fr[2] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "boinville",
+      "name": "Boinville-en-Mantois",
+      "insee": "78070",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - BEM - #10778 (Jan, Apr, Jul, Oct We [2] 05:00-12:00)",
+          "opening_hours": "Jan,Apr,Jul,Oct We[2] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "aulnay",
+      "name": "Aulnay-sur-Mauldre",
+      "insee": "78033",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - ASM - #39077 (Feb, May, Aug, Nov Tu [1] 05:00-12:00)",
+          "opening_hours": "Feb,May,Aug,Nov Tu[1] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "auffreville",
+      "name": "Auffreville-Brasseuil",
+      "insee": "78031",
+      "classification": "sectorise",
+      "enc_single_services": [],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "aubergenville",
+      "name": "Aubergenville",
+      "insee": "78029",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - AUB.coll_avec_DV - #138353 (Fr [2] 05:00-12:00)",
+          "opening_hours": "Fr[2] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "arnouville",
+      "name": "Arnouville-lès-Mantes",
+      "insee": "78020",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - ALM - #10776 (Mar, Jun, Sep, Dec Mo [1] 05:00-12:00)",
+          "opening_hours": "Mar,Jun,Sep,Dec Mo[1] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "andresy",
+      "name": "Andrésy",
+      "insee": "78015",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - AND.indi.SectA - #39427 (Feb, May, Sep, Nov Mo [1] 05:00-12:00)",
+          "opening_hours": "Feb,May,Sep,Nov Mo[1] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    },
+    {
+      "id": "acheres",
+      "name": "Achères",
+      "insee": "78005",
+      "classification": "mixte",
+      "enc_single_services": [
+        {
+          "name": "Secteur ENC - ACH.indi.SectB - #129952 (Feb, May, Aug, Nov Th [2] 05:00-12:00)",
+          "opening_hours": "Feb,May,Aug,Nov Th[2] 05:00-12:00"
+        }
+      ],
+      "enc_multiple_services_count": 2,
+      "error": null
+    }
+  ]
+}

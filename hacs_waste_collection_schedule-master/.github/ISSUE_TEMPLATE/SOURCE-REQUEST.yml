@@ -1,0 +1,112 @@
+---
+name: Source Request
+description: Request that a municipality or region is supported
+labels: [source request]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for requesting a new source!
+
+        **Title:** please enter a short title such as `France, Frasnoy` (country, municipality). The `[Source Request]: ` prefix is added automatically.
+
+        **Before submitting**, please check if your provider is already supported:
+        - Search the [source list](https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/README.md) for your municipality name
+        - Check if your provider uses a platform we already support (Recollect, ArcGIS, ICS feeds, Abfall+ app, etc.)
+
+        ---
+
+        ### ⚠️ PDF-only providers will not be implemented by the maintainers
+
+        We receive many requests for providers that only publish their schedule as a PDF. **The maintainers do not have the capacity to implement these.** Such requests stay open only in the hope that a community member with a particular interest in PDF parsing picks them up. If you want to see it happen, please implement it yourself (see below) or find someone who will.
+
+        ---
+
+        ### 💡 Have you considered implementing this yourself?
+
+        Source requests are very welcome, but please note that only a small number of contributors are currently active. Most available maintainer capacity is focused on reviewing pull requests and fixing critical issues — there is no guarantee your request will be picked up.
+
+        **The good news:** you don't need to be a programmer. Free AI coding agents (Claude, Copilot, Cursor, Codex, etc.) can often implement a new source in under an hour — even if you've never written Python before. This repository includes a dedicated guide for exactly this:
+
+        👉 **[AGENTS.md](https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/AGENTS.md)** — step-by-step instructions written for AI assistants. Point your coding agent at this file and describe your waste provider. Then open a [pull request](https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/CONTRIBUTING.md).
+
+        If your attempt didn't work out, that's absolutely fine — paste what you tried in the Additional Information field below and it will help whoever picks this up.
+  - type: input
+    id: region
+    attributes:
+      label: Municipality / Region
+      description: Which municipality or region should be supported?
+      placeholder: ex. Berlin, Germany
+    validations:
+      required: true
+  - type: input
+    id: collection-url
+    attributes:
+      label: Collection Calendar Webpage
+      description: URL where collection schedules can be looked up
+      placeholder: https://example.com
+    validations:
+      required: true
+  - type: input
+    id: example-address
+    attributes:
+      label: Example Address
+      description: A working example address for testing (not your own). Include any parameters needed (postcode, UPRN, etc.)
+      placeholder: ex. 10 Downing Street, London SW1A 2AA
+    validations:
+      required: true
+  - type: dropdown
+    id: format
+    attributes:
+      label: Data Format
+      description: How does the provider make collection dates available? Note that requests for PDF-only providers will not be implemented by the maintainers,
+        only by community members who take them on.
+      options:
+        - ICS / iCal calendar file
+        - HTML webpage (dates visible on the page)
+        - JSON / REST API
+        - Mobile app only (iOS/Android)
+        - PDF download only (not implemented by maintainers, community contribution needed)
+        - Other (describe in additional information)
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Known Platform (if any)
+      description: Does the provider use a platform we may already support? Check the URL or page footer for clues.
+      options:
+        - Not sure / Unknown
+        - Recollect (recollect.net)
+        - ArcGIS (arcgis.com)
+        - Abfall+ / k4systems app
+        - AbfallIO (abfall.io)
+        - IntraMaps (intramaps.com)
+        - OCAPI (opencityamerica.com)
+        - Publidata (publidata.ca)
+        - C-Trace (c-trace.de)
+        - FCC Environment
+        - Junker App (junkerapp.it)
+        - Other known platform (describe in additional information)
+      multiple: false
+    validations:
+      required: true
+  - type: textarea
+    id: additional-information
+    attributes:
+      label: Additional Information
+      description: Any additional context — how the lookup works, whether an account is needed, API details you've found, etc.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I have searched the [source list](https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/README.md) and my provider is not
+            already supported
+          required: true
+        - label: I have provided a working example address (not my own) for testing
+          required: true
+        - label: I have tried to implement this myself (or with a free coding agent like Claude or Copilot, following [AGENTS.md](https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/AGENTS.md))
+          required: false

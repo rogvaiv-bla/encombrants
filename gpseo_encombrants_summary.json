@@ -1,0 +1,3472 @@
+{
+  "generated_at": "2026-12-21T11:19:11.175276+00:00",
+  "instance_id": 1294,
+  "date_range": {
+    "start": "2026-12-21",
+    "end": "2027-12-31"
+  },
+  "communes": [
+    {
+      "id": "villennes",
+      "name": "Villennes-sur-Seine",
+      "error": null,
+      "insee": "78672",
+      "matched_label": "Villennes-sur-Seine",
+      "matched_type": "municipality",
+      "query_used": "Villennes-sur-Seine",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "emb",
+        "enc",
+        "omr",
+        "verre"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-10-10T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Oct Tu[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2090310,
+            "start_at": "2026-10-13T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-07-11T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Jul Tu[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2090305,
+            "start_at": "2026-07-14T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-04-11T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Apr Tu[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2090304,
+            "start_at": "2026-04-14T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-01-11T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Jan Tu[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2090303,
+            "start_at": "2026-01-13T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-01-12",
+          "2027-04-13",
+          "2027-07-13",
+          "2027-10-12"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "vert",
+      "name": "Vert",
+      "error": null,
+      "insee": "78647",
+      "matched_label": "Vert",
+      "matched_type": "municipality",
+      "query_used": "Vert",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-10-11T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Jan,Apr,Jul,Oct We[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1956298,
+            "start_at": "2026-01-14T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-01-13",
+          "2027-04-14",
+          "2027-07-14",
+          "2027-10-13"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "vernouillet",
+      "name": "Vernouillet",
+      "error": null,
+      "insee": "78643",
+      "matched_label": "Vernouillet",
+      "matched_type": "municipality",
+      "query_used": "Vernouillet",
+      "geocoder_fallback": false,
+      "hits_total": 17,
+      "sector_counts": {
+        "single": 5,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr",
+        "verre"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-12-19T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Dec Tu[3] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2161268,
+            "start_at": "2026-12-15T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-09-19T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Sep Tu[3] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2161267,
+            "start_at": "2026-09-15T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-06-20T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Jun Tu[3] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2161266,
+            "start_at": "2026-06-16T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-03-21T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Mar Tu[3] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2161265,
+            "start_at": "2026-03-17T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-03-16",
+          "2027-06-15",
+          "2027-09-21",
+          "2027-12-21"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "verneuil",
+      "name": "Verneuil-sur-Seine",
+      "error": null,
+      "insee": "78642",
+      "matched_label": "Verneuil-sur-Seine",
+      "matched_type": "municipality",
+      "query_used": "Verneuil-sur-Seine",
+      "geocoder_fallback": false,
+      "hits_total": 17,
+      "sector_counts": {
+        "single": 5,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr",
+        "verre"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-10-23T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Jan,Apr,Jul,Oct Mo[4] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1973675,
+            "start_at": "2026-01-26T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-01-25",
+          "2027-04-26",
+          "2027-07-26",
+          "2027-10-25"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "vaux",
+      "name": "Vaux-sur-Seine",
+      "error": null,
+      "insee": "78638",
+      "matched_label": "Vaux-sur-Seine",
+      "matched_type": "municipality",
+      "query_used": "Vaux-sur-Seine",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "emb",
+        "enc",
+        "omr",
+        "verre"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-12-12T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Mar,Jun,Sep,Dec Tu[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1972869,
+            "start_at": "2026-03-10T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-03-09",
+          "2027-06-08",
+          "2027-09-14",
+          "2027-12-14"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "triel",
+      "name": "Triel-sur-Seine",
+      "error": null,
+      "insee": "78624",
+      "matched_label": "Triel-sur-Seine",
+      "matched_type": "municipality",
+      "query_used": "Triel-sur-Seine",
+      "geocoder_fallback": false,
+      "hits_total": 17,
+      "sector_counts": {
+        "single": 5,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr",
+        "verre"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-10-13T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Oct Fr[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2100171,
+            "start_at": "2026-10-09T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-07-14T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Jul Fr[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2100170,
+            "start_at": "2026-07-10T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-04-14T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Apr Fr[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2100165,
+            "start_at": "2026-04-10T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-01-14T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Jan Fr[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2100164,
+            "start_at": "2026-01-09T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-01-08",
+          "2027-04-09",
+          "2027-07-09",
+          "2027-10-08"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "tessancourt",
+      "name": "Tessancourt-sur-Aubette",
+      "error": null,
+      "insee": "78609",
+      "matched_label": "Tessancourt-sur-Aubette",
+      "matched_type": "municipality",
+      "query_used": "Tessancourt-sur-Aubette",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "emb",
+        "enc",
+        "omr",
+        "verre"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-11-21T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Nov Tu[3] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2074238,
+            "start_at": "2026-11-17T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-08-15T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Aug Tu[3] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2074237,
+            "start_at": "2026-08-18T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-05-16T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "May Tu[3] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2074236,
+            "start_at": "2026-05-19T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-02-15T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Feb Tu[3] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2074235,
+            "start_at": "2026-02-17T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-02-16",
+          "2027-05-18",
+          "2027-08-17",
+          "2027-11-16"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "soindres",
+      "name": "Soindres",
+      "error": null,
+      "insee": "78597",
+      "matched_label": "Soindres",
+      "matched_type": "municipality",
+      "query_used": "Soindres",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-11-03T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Feb,May,Aug,Nov Fr[1] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1956360,
+            "start_at": "2026-02-06T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-02-05",
+          "2027-05-07",
+          "2027-08-06",
+          "2027-11-05"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "st-martin",
+      "name": "St-Martin-La-Garenne",
+      "error": null,
+      "insee": "78567",
+      "matched_label": "Saint-Martin-la-Garenne",
+      "matched_type": "municipality",
+      "query_used": "St-Martin-La-Garenne",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "emb",
+        "enc",
+        "omr",
+        "verre"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-10-27T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Jan,Apr,Jul,Oct Fr[4] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1971822,
+            "start_at": "2026-01-23T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-01-22",
+          "2027-04-23",
+          "2027-07-23",
+          "2027-10-22"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "sailly",
+      "name": "Sailly",
+      "error": null,
+      "insee": "78536",
+      "matched_label": "Sailly",
+      "matched_type": "municipality",
+      "query_used": "Sailly",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-11-13T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Feb,May,Aug,Nov Mo[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1956288,
+            "start_at": "2026-02-09T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-02-08",
+          "2027-05-10",
+          "2027-08-09",
+          "2027-11-08"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "rosny",
+      "name": "Rosny-sur-Seine",
+      "error": null,
+      "insee": "78531",
+      "matched_label": "Rosny-sur-Seine",
+      "matched_type": "municipality",
+      "query_used": "Rosny-sur-Seine",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-12-11T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Mar,Jun,Sep,Dec Mo[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1973480,
+            "start_at": "2026-03-09T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-03-08",
+          "2027-06-14",
+          "2027-09-13",
+          "2027-12-13"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "rolleboise",
+      "name": "Rolleboise",
+      "error": null,
+      "insee": "78528",
+      "matched_label": "Rolleboise",
+      "matched_type": "municipality",
+      "query_used": "Rolleboise",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-12-12T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Mar,Jun,Sep,Dec Tu[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1956281,
+            "start_at": "2026-03-10T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-03-09",
+          "2027-06-08",
+          "2027-09-14",
+          "2027-12-14"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "porcheville",
+      "name": "Porcheville",
+      "error": null,
+      "insee": "78501",
+      "matched_label": "Porcheville",
+      "matched_type": "municipality",
+      "query_used": "Porcheville",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-12-26T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Mar,Jun,Sep,Dec Tu[4] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1973489,
+            "start_at": "2026-03-24T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2026-12-22",
+          "2027-03-23",
+          "2027-06-22",
+          "2027-09-28",
+          "2027-12-28"
+        ],
+        "dates_count": 5
+      }
+    },
+    {
+      "id": "poissy",
+      "name": "Poissy",
+      "error": null,
+      "insee": "78498",
+      "matched_label": "Poissy",
+      "matched_type": "municipality",
+      "query_used": "Poissy",
+      "geocoder_fallback": false,
+      "hits_total": 17,
+      "sector_counts": {
+        "single": 5,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr",
+        "verre"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-10-12T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Jan,Apr,Jul,Oct Th[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1972795,
+            "start_at": "2026-01-08T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-01-14",
+          "2027-04-08",
+          "2027-07-08",
+          "2027-10-14"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "perdreauville",
+      "name": "Perdreauville",
+      "error": null,
+      "insee": "78484",
+      "matched_label": "Perdreauville",
+      "matched_type": "municipality",
+      "query_used": "Perdreauville",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-11-08T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Nov We[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2056333,
+            "start_at": "2026-11-11T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-08-09T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Aug We[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2056332,
+            "start_at": "2026-08-12T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-05-10T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "May We[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2056331,
+            "start_at": "2026-05-13T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-02-09T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Feb We[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2056330,
+            "start_at": "2026-02-11T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-02-10",
+          "2027-05-12",
+          "2027-08-11",
+          "2027-11-10"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "orgeval",
+      "name": "Orgeval",
+      "error": null,
+      "insee": "78466",
+      "matched_label": "Orgeval",
+      "matched_type": "municipality",
+      "query_used": "Orgeval",
+      "geocoder_fallback": false,
+      "hits_total": 17,
+      "sector_counts": {
+        "single": 5,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr",
+        "verre"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2026-01-15T00:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "2026 Jan 15 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2070893,
+            "start_at": "2026-01-15T00:00:00.000+00:00"
+          },
+          {
+            "end_at": "2026-01-01T00:00:00.000+00:00",
+            "schedule_type": "closed",
+            "opening_hours": "2026 Jan 01 off \"Fermeture\"",
+            "name": "Horaires de collecte",
+            "id": 2070892,
+            "start_at": "2026-01-01T00:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-10-05T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Oct Th[1] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2070891,
+            "start_at": "2026-10-01T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-07-06T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Jul Th[1] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2070890,
+            "start_at": "2026-07-02T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-04-06T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Apr Th[1] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2070889,
+            "start_at": "2026-04-02T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-01-06T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Jan Th[1] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2070888,
+            "start_at": "2026-01-01T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-01-07",
+          "2027-04-01",
+          "2027-07-01",
+          "2027-10-07"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "oinville",
+      "name": "Oinville-sur-Montcient",
+      "error": null,
+      "insee": "78460",
+      "matched_label": "Oinville-sur-Montcient",
+      "matched_type": "municipality",
+      "query_used": "Oinville-sur-Montcient",
+      "geocoder_fallback": false,
+      "hits_total": 17,
+      "sector_counts": {
+        "single": 5,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr",
+        "verre"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2026-04-08T00:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "2026 Apr 08 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1972152,
+            "start_at": "2026-04-08T00:00:00.000+00:00"
+          },
+          {
+            "end_at": "2026-04-07T00:00:00.000+00:00",
+            "schedule_type": "closed",
+            "opening_hours": "2026 Apr 07 off \"Fermeture\"",
+            "name": "Horaires de collecte",
+            "id": 1972151,
+            "start_at": "2026-04-07T00:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-10-03T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Jan,Apr,Jul,Oct Tu[1] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1972027,
+            "start_at": "2026-01-06T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-01-05",
+          "2027-04-06",
+          "2027-07-06",
+          "2027-10-05"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "nezel",
+      "name": "Nezel",
+      "error": null,
+      "insee": "78451",
+      "matched_label": "Nézel",
+      "matched_type": "municipality",
+      "query_used": "Nezel",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-12-28T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Mar,Jun,Sep,Dec Th[4] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1972536,
+            "start_at": "2026-03-26T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2026-12-24",
+          "2027-03-25",
+          "2027-06-24",
+          "2027-09-23",
+          "2027-12-23"
+        ],
+        "dates_count": 5
+      }
+    },
+    {
+      "id": "mousseaux",
+      "name": "Mousseaux-sur-Seine",
+      "error": null,
+      "insee": "78437",
+      "matched_label": "Mousseaux-sur-Seine",
+      "matched_type": "municipality",
+      "query_used": "Mousseaux-sur-Seine",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-12-12T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Mar,Jun,Sep,Dec Tu[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1956321,
+            "start_at": "2026-03-10T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-03-09",
+          "2027-06-08",
+          "2027-09-14",
+          "2027-12-14"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "morainvilliers",
+      "name": "Morainvilliers",
+      "error": null,
+      "insee": "78431",
+      "matched_label": "Morainvilliers",
+      "matched_type": "municipality",
+      "query_used": "Morainvilliers",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-12-25T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Mar,Jun,Sep,Dec Mo[4] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1965932,
+            "start_at": "2026-03-23T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2026-12-28",
+          "2027-03-22",
+          "2027-06-28",
+          "2027-09-27",
+          "2027-12-27"
+        ],
+        "dates_count": 5
+      }
+    },
+    {
+      "id": "montalet",
+      "name": "Montalet-le-Bois",
+      "error": null,
+      "insee": "78416",
+      "matched_label": "Montalet-le-Bois",
+      "matched_type": "municipality",
+      "query_used": "Montalet-le-Bois",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "emb",
+        "enc",
+        "omr",
+        "verre"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2027-08-30T00:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "2027 Aug 30 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2086271,
+            "start_at": "2027-08-30T00:00:00.000+00:00"
+          },
+          {
+            "end_at": "2027-08-09T00:00:00.000+00:00",
+            "schedule_type": "closed",
+            "opening_hours": "2027 Aug 09 off \"Fermeture\"",
+            "name": "Horaires de collecte",
+            "id": 2086270,
+            "start_at": "2027-08-09T00:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-11-13T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Nov Mo[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2086269,
+            "start_at": "2026-11-09T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-08-14T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Aug Mo[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2086268,
+            "start_at": "2026-08-10T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-05-08T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "May Mo[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2086267,
+            "start_at": "2026-05-11T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-02-14T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Feb Mo[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2086266,
+            "start_at": "2026-02-09T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-02-08",
+          "2027-05-10",
+          "2027-08-30",
+          "2027-11-08"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "mezy",
+      "name": "Mézy-sur-Seine",
+      "error": null,
+      "insee": "78403",
+      "matched_label": "Mézy-sur-Seine",
+      "matched_type": "municipality",
+      "query_used": "Mézy-sur-Seine",
+      "geocoder_fallback": false,
+      "hits_total": 14,
+      "sector_counts": {
+        "single": 2,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "emb",
+        "omr"
+      ],
+      "encombrants": {
+        "found": false,
+        "resolved_via": "sector_only",
+        "probe_attempts": 8,
+        "note": "Encombrants existe uniquement sous forme de services sectorises (sectorization=multiple) meme au centroide de la commune. Le parent sectorise renvoye par l'API regroupe des centaines de sous-secteurs pour tout le territoire GPSEO (pas seulement cette commune), donc il est impossible d'en deduire un calendrier fiable sans une adresse exacte (numero de rue) fournie par l'utilisateur, comme le fait le widget officiel GPSEO."
+      },
+      "encombrants_previous_attempt": {
+        "found": false
+      }
+    },
+    {
+      "id": "mezieres",
+      "name": "Mézières-sur-Seine",
+      "error": null,
+      "insee": "78402",
+      "matched_label": "Mézières-sur-Seine",
+      "matched_type": "municipality",
+      "query_used": "Mézières-sur-Seine",
+      "geocoder_fallback": false,
+      "hits_total": 17,
+      "sector_counts": {
+        "single": 5,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr",
+        "verre"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-12-18T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Dec Mo[3] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2056337,
+            "start_at": "2026-12-21T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-09-18T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Sep Mo[3] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2056336,
+            "start_at": "2026-09-21T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-06-19T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Jun Mo[3] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2056335,
+            "start_at": "2026-06-15T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-03-20T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Mar Mo[3] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2056334,
+            "start_at": "2026-03-16T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2026-12-21",
+          "2027-03-15",
+          "2027-06-21",
+          "2027-09-20",
+          "2027-12-20"
+        ],
+        "dates_count": 5
+      }
+    },
+    {
+      "id": "meulan",
+      "name": "Meulan-en-Yvelines",
+      "error": null,
+      "insee": "78401",
+      "matched_label": "Meulan-en-Yvelines",
+      "matched_type": "municipality",
+      "query_used": "Meulan-en-Yvelines",
+      "geocoder_fallback": false,
+      "hits_total": 14,
+      "sector_counts": {
+        "single": 2,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "emb",
+        "omr"
+      ],
+      "encombrants": {
+        "found": false,
+        "resolved_via": "sector_only",
+        "probe_attempts": 8,
+        "note": "Encombrants existe uniquement sous forme de services sectorises (sectorization=multiple) meme au centroide de la commune. Le parent sectorise renvoye par l'API regroupe des centaines de sous-secteurs pour tout le territoire GPSEO (pas seulement cette commune), donc il est impossible d'en deduire un calendrier fiable sans une adresse exacte (numero de rue) fournie par l'utilisateur, comme le fait le widget officiel GPSEO."
+      },
+      "encombrants_previous_attempt": {
+        "found": false
+      }
+    },
+    {
+      "id": "mericourt",
+      "name": "Mericourt",
+      "error": null,
+      "insee": "78391",
+      "matched_label": "Méricourt",
+      "matched_type": "municipality",
+      "query_used": "Mericourt",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-12-12T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Mar,Jun,Sep,Dec Tu[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1956416,
+            "start_at": "2026-03-10T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-03-09",
+          "2027-06-08",
+          "2027-09-14",
+          "2027-12-14"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "medan",
+      "name": "Medan",
+      "error": null,
+      "insee": "78384",
+      "matched_label": "Médan",
+      "matched_type": "municipality",
+      "query_used": "Medan",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-12-25T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Dec Mo[4] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2100204,
+            "start_at": "2026-12-28T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-09-25T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Sep Mo[4] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2100203,
+            "start_at": "2026-09-28T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-06-26T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Jun Mo[4] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2100202,
+            "start_at": "2026-06-22T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-03-27T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Mar Mo[4] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2100201,
+            "start_at": "2026-03-23T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2026-12-28",
+          "2027-03-22",
+          "2027-06-28",
+          "2027-09-27",
+          "2027-12-27"
+        ],
+        "dates_count": 5
+      }
+    },
+    {
+      "id": "mantes-la-ville",
+      "name": "Mantes-la-Ville",
+      "error": null,
+      "insee": "78362",
+      "matched_label": "Mantes-la-Ville",
+      "matched_type": "municipality",
+      "query_used": "Mantes-la-Ville",
+      "geocoder_fallback": false,
+      "hits_total": 15,
+      "sector_counts": {
+        "single": 3,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "emb",
+        "enc",
+        "omr"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-12-28T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Th[4] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2108777,
+            "start_at": "2026-01-22T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2026-12-24",
+          "2027-01-28",
+          "2027-02-25",
+          "2027-03-25",
+          "2027-04-22",
+          "2027-05-27",
+          "2027-06-24",
+          "2027-07-22",
+          "2027-08-26",
+          "2027-09-23",
+          "2027-10-28",
+          "2027-11-25",
+          "2027-12-23"
+        ],
+        "dates_count": 13
+      }
+    },
+    {
+      "id": "mantes-la-jolie",
+      "name": "Mantes-la-Jolie",
+      "error": null,
+      "insee": "78361",
+      "matched_label": "Mantes-la-Jolie",
+      "matched_type": "municipality",
+      "query_used": "Mantes-la-Jolie",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-11-27T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Feb,May,Aug,Nov Mo[4] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1971941,
+            "start_at": "2026-02-23T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-02-22",
+          "2027-05-24",
+          "2027-08-23",
+          "2027-11-22"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "magnanville",
+      "name": "Magnanville",
+      "error": null,
+      "insee": "78354",
+      "matched_label": "Magnanville",
+      "matched_type": "municipality",
+      "query_used": "Magnanville",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-11-06T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Feb,May,Aug,Nov Mo[1] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1956337,
+            "start_at": "2026-02-02T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-02-01",
+          "2027-05-03",
+          "2027-08-02",
+          "2027-11-01"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "limay",
+      "name": "Limay",
+      "error": null,
+      "insee": "78335",
+      "matched_label": "Limay",
+      "matched_type": "municipality",
+      "query_used": "Limay",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-11-15T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Nov We[3] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2036274,
+            "start_at": "2026-11-18T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-08-16T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Aug We[3] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2036273,
+            "start_at": "2026-08-19T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-05-17T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "May We[3] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2036272,
+            "start_at": "2026-05-20T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-02-16T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Feb We[3] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2035587,
+            "start_at": "2026-02-18T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-02-17",
+          "2027-05-19",
+          "2027-08-18",
+          "2027-11-17"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "les-mureaux",
+      "name": "Les-Mureaux",
+      "error": null,
+      "insee": "78440",
+      "matched_label": "Les Mureaux",
+      "matched_type": "municipality",
+      "query_used": "Les-Mureaux",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "emb",
+        "enc",
+        "omr",
+        "verre"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-10-12T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Jan,Apr,Jul,Oct Th[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2018379,
+            "start_at": "2026-01-08T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-01-14",
+          "2027-04-08",
+          "2027-07-08",
+          "2027-10-14"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "les-alluets",
+      "name": "Les-Alluets-le-Roi",
+      "error": null,
+      "insee": "78010",
+      "matched_label": "Les Alluets-le-Roi",
+      "matched_type": "municipality",
+      "query_used": "Les-Alluets-le-Roi",
+      "geocoder_fallback": false,
+      "hits_total": 14,
+      "sector_counts": {
+        "single": 2,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "emb",
+        "omr"
+      ],
+      "encombrants": {
+        "found": false,
+        "resolved_via": "sector_only",
+        "probe_attempts": 8,
+        "note": "Encombrants existe uniquement sous forme de services sectorises (sectorization=multiple) meme au centroide de la commune. Le parent sectorise renvoye par l'API regroupe des centaines de sous-secteurs pour tout le territoire GPSEO (pas seulement cette commune), donc il est impossible d'en deduire un calendrier fiable sans une adresse exacte (numero de rue) fournie par l'utilisateur, comme le fait le widget officiel GPSEO."
+      },
+      "encombrants_previous_attempt": {
+        "found": false
+      }
+    },
+    {
+      "id": "le-tertre",
+      "name": "Le-Tertre-St-Denis",
+      "error": null,
+      "insee": "78608",
+      "matched_label": "Le Tertre-Saint-Denis",
+      "matched_type": "municipality",
+      "query_used": "Le-Tertre-St-Denis",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-11-03T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Feb,May,Aug,Nov Fr[1] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1956271,
+            "start_at": "2026-02-06T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-02-05",
+          "2027-05-07",
+          "2027-08-06",
+          "2027-11-05"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "lainville",
+      "name": "Lainville-En-Vexin",
+      "error": null,
+      "insee": "78329",
+      "matched_label": "Lainville-en-Vexin",
+      "matched_type": "municipality",
+      "query_used": "Lainville-En-Vexin",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2027-08-30T00:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "2027 Aug 30 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2086242,
+            "start_at": "2027-08-30T00:00:00.000+00:00"
+          },
+          {
+            "end_at": "2027-08-09T00:00:00.000+00:00",
+            "schedule_type": "closed",
+            "opening_hours": "2027 Aug 09 off \"Fermeture\"",
+            "name": "Horaires de collecte",
+            "id": 2086241,
+            "start_at": "2027-08-09T00:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-11-13T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Nov Mo[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2086239,
+            "start_at": "2026-11-09T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-08-14T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Aug Mo[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2086237,
+            "start_at": "2026-08-10T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-05-08T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "May Mo[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2086234,
+            "start_at": "2026-05-11T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-02-14T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Feb Mo[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2086231,
+            "start_at": "2026-02-09T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-02-08",
+          "2027-05-10",
+          "2027-08-30",
+          "2027-11-08"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "la-falaise",
+      "name": "La Falaise",
+      "error": null,
+      "insee": "78230",
+      "matched_label": "La Falaise",
+      "matched_type": "municipality",
+      "query_used": "La Falaise",
+      "geocoder_fallback": false,
+      "hits_total": 17,
+      "sector_counts": {
+        "single": 5,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr",
+        "verre"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-10-17T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Jan,Apr,Jul,Oct Tu[3] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1964691,
+            "start_at": "2026-01-20T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-01-19",
+          "2027-04-20",
+          "2027-07-20",
+          "2027-10-19"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "juziers",
+      "name": "Juziers",
+      "error": null,
+      "insee": "78327",
+      "matched_label": "Juziers",
+      "matched_type": "municipality",
+      "query_used": "Juziers",
+      "geocoder_fallback": false,
+      "hits_total": 17,
+      "sector_counts": {
+        "single": 5,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr",
+        "verre"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-11-27T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Feb,May,Aug,Nov Mo[4] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1963689,
+            "start_at": "2026-02-23T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-02-22",
+          "2027-05-24",
+          "2027-08-23",
+          "2027-11-22"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "jumeauville",
+      "name": "Jumeauville",
+      "error": null,
+      "insee": "78325",
+      "matched_label": "Jumeauville",
+      "matched_type": "municipality",
+      "query_used": "Jumeauville",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-12-04T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Mar,Jun,Sep,Dec Mo[1] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1956215,
+            "start_at": "2026-03-02T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-03-01",
+          "2027-06-07",
+          "2027-09-06",
+          "2027-12-06"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "jouy",
+      "name": "Jouy-Mauvoisin",
+      "error": null,
+      "insee": "78324",
+      "matched_label": "Jouy-Mauvoisin",
+      "matched_type": "municipality",
+      "query_used": "Jouy-Mauvoisin",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-11-08T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Feb,May,Aug,Nov We[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1956406,
+            "start_at": "2026-02-11T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-02-10",
+          "2027-05-12",
+          "2027-08-11",
+          "2027-11-10"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "jambville",
+      "name": "Jambville",
+      "error": null,
+      "insee": "78317",
+      "matched_label": "Jambville",
+      "matched_type": "municipality",
+      "query_used": "Jambville",
+      "geocoder_fallback": false,
+      "hits_total": 14,
+      "sector_counts": {
+        "single": 2,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "emb",
+        "omr"
+      ],
+      "encombrants": {
+        "found": false,
+        "resolved_via": "sector_only",
+        "probe_attempts": 8,
+        "note": "Encombrants existe uniquement sous forme de services sectorises (sectorization=multiple) meme au centroide de la commune. Le parent sectorise renvoye par l'API regroupe des centaines de sous-secteurs pour tout le territoire GPSEO (pas seulement cette commune), donc il est impossible d'en deduire un calendrier fiable sans une adresse exacte (numero de rue) fournie par l'utilisateur, comme le fait le widget officiel GPSEO."
+      },
+      "encombrants_previous_attempt": {
+        "found": false
+      }
+    },
+    {
+      "id": "issou",
+      "name": "Issou",
+      "error": null,
+      "insee": "78314",
+      "matched_label": "Issou",
+      "matched_type": "municipality",
+      "query_used": "Issou",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-11-20T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Feb,May,Aug,Nov Mo[3] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1956371,
+            "start_at": "2026-02-16T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-02-15",
+          "2027-05-17",
+          "2027-08-16",
+          "2027-11-15"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "hargeville",
+      "name": "Hargeville",
+      "error": null,
+      "insee": "78300",
+      "matched_label": "Hargeville",
+      "matched_type": "municipality",
+      "query_used": "Hargeville",
+      "geocoder_fallback": false,
+      "hits_total": 17,
+      "sector_counts": {
+        "single": 5,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr",
+        "verre"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-12-04T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Mar,Jun,Sep,Dec Mo[1] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1956210,
+            "start_at": "2026-03-02T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-03-01",
+          "2027-06-07",
+          "2027-09-06",
+          "2027-12-06"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "hardricourt",
+      "name": "Hardricourt",
+      "error": null,
+      "insee": "78299",
+      "matched_label": "Hardricourt",
+      "matched_type": "municipality",
+      "query_used": "Hardricourt",
+      "geocoder_fallback": false,
+      "hits_total": 22,
+      "sector_counts": {
+        "single": 10,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr",
+        "verre"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-11-22T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Feb,May,Aug,Nov We[4] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1973485,
+            "start_at": "2026-02-25T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-11-22T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Feb,May,Aug,Nov We[4] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1973482,
+            "start_at": "2026-02-25T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-02-24",
+          "2027-05-26",
+          "2027-08-25",
+          "2027-11-24"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "guitrancourt",
+      "name": "Guitrancourt",
+      "error": null,
+      "insee": "78296",
+      "matched_label": "Guitrancourt",
+      "matched_type": "municipality",
+      "query_used": "Guitrancourt",
+      "geocoder_fallback": false,
+      "hits_total": 14,
+      "sector_counts": {
+        "single": 2,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "emb",
+        "omr"
+      ],
+      "encombrants": {
+        "found": false,
+        "resolved_via": "sector_only",
+        "probe_attempts": 8,
+        "note": "Encombrants existe uniquement sous forme de services sectorises (sectorization=multiple) meme au centroide de la commune. Le parent sectorise renvoye par l'API regroupe des centaines de sous-secteurs pour tout le territoire GPSEO (pas seulement cette commune), donc il est impossible d'en deduire un calendrier fiable sans une adresse exacte (numero de rue) fournie par l'utilisateur, comme le fait le widget officiel GPSEO."
+      },
+      "encombrants_previous_attempt": {
+        "found": false
+      }
+    },
+    {
+      "id": "guerville",
+      "name": "Guerville",
+      "error": null,
+      "insee": "78291",
+      "matched_label": "Guerville",
+      "matched_type": "municipality",
+      "query_used": "Guerville",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-10-16T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Jan,Apr,Jul,Oct Mo[3] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1972602,
+            "start_at": "2026-01-19T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-01-18",
+          "2027-04-19",
+          "2027-07-19",
+          "2027-10-18"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "guernes",
+      "name": "Guernes",
+      "error": null,
+      "insee": "78290",
+      "matched_label": "Guernes",
+      "matched_type": "municipality",
+      "query_used": "Guernes",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "emb",
+        "enc",
+        "omr",
+        "verre"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-10-25T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Jan,Apr,Jul,Oct We[4] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1973334,
+            "start_at": "2026-01-28T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-01-27",
+          "2027-04-28",
+          "2027-07-28",
+          "2027-10-27"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "goussonville",
+      "name": "Goussonville",
+      "error": null,
+      "insee": "78281",
+      "matched_label": "Goussonville",
+      "matched_type": "municipality",
+      "query_used": "Goussonville",
+      "geocoder_fallback": false,
+      "hits_total": 17,
+      "sector_counts": {
+        "single": 5,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr",
+        "verre"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-12-04T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Mar,Jun,Sep,Dec Mo[1] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1956205,
+            "start_at": "2026-03-02T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-03-01",
+          "2027-06-07",
+          "2027-09-06",
+          "2027-12-06"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "gargenville",
+      "name": "Gargenville",
+      "error": null,
+      "insee": "78267",
+      "matched_label": "Gargenville",
+      "matched_type": "municipality",
+      "query_used": "Gargenville",
+      "geocoder_fallback": false,
+      "hits_total": 14,
+      "sector_counts": {
+        "single": 2,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "emb",
+        "omr"
+      ],
+      "encombrants": {
+        "found": false,
+        "resolved_via": "sector_only",
+        "probe_attempts": 8,
+        "note": "Encombrants existe uniquement sous forme de services sectorises (sectorization=multiple) meme au centroide de la commune. Le parent sectorise renvoye par l'API regroupe des centaines de sous-secteurs pour tout le territoire GPSEO (pas seulement cette commune), donc il est impossible d'en deduire un calendrier fiable sans une adresse exacte (numero de rue) fournie par l'utilisateur, comme le fait le widget officiel GPSEO."
+      },
+      "encombrants_previous_attempt": {
+        "found": false
+      }
+    },
+    {
+      "id": "gaillon",
+      "name": "Gaillon-sur-Montcient",
+      "error": null,
+      "insee": "78261",
+      "matched_label": "Gaillon-sur-Montcient",
+      "matched_type": "municipality",
+      "query_used": "Gaillon-sur-Montcient",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "emb",
+        "enc",
+        "omr",
+        "verre"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-11-21T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Feb,May,Aug,Nov Tu[3] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1963698,
+            "start_at": "2026-02-17T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-02-16",
+          "2027-05-18",
+          "2027-08-17",
+          "2027-11-16"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "fontenay-st-pere",
+      "name": "Fontenay-St-Père",
+      "error": null,
+      "insee": "78246",
+      "matched_label": "Fontenay-Saint-Père",
+      "matched_type": "municipality",
+      "query_used": "Fontenay-St-Père",
+      "geocoder_fallback": false,
+      "hits_total": 14,
+      "sector_counts": {
+        "single": 2,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "emb",
+        "omr"
+      ],
+      "encombrants": {
+        "found": false,
+        "resolved_via": "sector_only",
+        "probe_attempts": 8,
+        "note": "Encombrants existe uniquement sous forme de services sectorises (sectorization=multiple) meme au centroide de la commune. Le parent sectorise renvoye par l'API regroupe des centaines de sous-secteurs pour tout le territoire GPSEO (pas seulement cette commune), donc il est impossible d'en deduire un calendrier fiable sans une adresse exacte (numero de rue) fournie par l'utilisateur, comme le fait le widget officiel GPSEO."
+      },
+      "encombrants_previous_attempt": {
+        "found": false
+      }
+    },
+    {
+      "id": "fontenay-mauvoisin",
+      "name": "Fontenay-Mauvoisin",
+      "error": null,
+      "insee": "78245",
+      "matched_label": "Fontenay-Mauvoisin",
+      "matched_type": "municipality",
+      "query_used": "Fontenay-Mauvoisin",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-11-08T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Feb,May,Aug,Nov We[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1956344,
+            "start_at": "2026-02-11T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-02-10",
+          "2027-05-12",
+          "2027-08-11",
+          "2027-11-10"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "follainville",
+      "name": "Follainville-Dennemont",
+      "error": null,
+      "insee": "78239",
+      "matched_label": "Follainville-Dennemont",
+      "matched_type": "municipality",
+      "query_used": "Follainville-Dennemont",
+      "geocoder_fallback": false,
+      "hits_total": 14,
+      "sector_counts": {
+        "single": 2,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "emb",
+        "omr"
+      ],
+      "encombrants": {
+        "found": false,
+        "resolved_via": "sector_only",
+        "probe_attempts": 8,
+        "note": "Encombrants existe uniquement sous forme de services sectorises (sectorization=multiple) meme au centroide de la commune. Le parent sectorise renvoye par l'API regroupe des centaines de sous-secteurs pour tout le territoire GPSEO (pas seulement cette commune), donc il est impossible d'en deduire un calendrier fiable sans une adresse exacte (numero de rue) fournie par l'utilisateur, comme le fait le widget officiel GPSEO."
+      },
+      "encombrants_previous_attempt": {
+        "found": false
+      }
+    },
+    {
+      "id": "flins",
+      "name": "Flins-sur-Seine",
+      "error": null,
+      "insee": "78238",
+      "matched_label": "Flins-sur-Seine",
+      "matched_type": "municipality",
+      "query_used": "Flins-sur-Seine",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-11-14T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Feb,May,Aug,Nov Tu[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1964566,
+            "start_at": "2026-02-10T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-02-09",
+          "2027-05-11",
+          "2027-08-10",
+          "2027-11-09"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "flacourt",
+      "name": "Flacourt",
+      "error": null,
+      "insee": "78234",
+      "matched_label": "Flacourt",
+      "matched_type": "municipality",
+      "query_used": "Flacourt",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-11-03T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Feb,May,Aug,Nov Fr[1] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1956228,
+            "start_at": "2026-02-06T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-02-05",
+          "2027-05-07",
+          "2027-08-06",
+          "2027-11-05"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "favrieux",
+      "name": "Favrieux",
+      "error": null,
+      "insee": "78231",
+      "matched_label": "Favrieux",
+      "matched_type": "municipality",
+      "query_used": "Favrieux",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-11-03T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Feb,May,Aug,Nov Fr[1] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1956237,
+            "start_at": "2026-02-06T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-02-05",
+          "2027-05-07",
+          "2027-08-06",
+          "2027-11-05"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "evecquemont",
+      "name": "Évecquemont",
+      "error": null,
+      "insee": "78227",
+      "matched_label": "Évecquemont",
+      "matched_type": "municipality",
+      "query_used": "Évecquemont",
+      "geocoder_fallback": false,
+      "hits_total": 17,
+      "sector_counts": {
+        "single": 5,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr",
+        "verre"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-10-13T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Oct Fr[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2077402,
+            "start_at": "2026-10-09T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-07-14T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Jul Fr[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2077401,
+            "start_at": "2026-07-10T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-04-14T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Apr Fr[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2077400,
+            "start_at": "2026-04-10T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-01-14T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Jan Fr[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2077399,
+            "start_at": "2026-01-09T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-01-08",
+          "2027-04-09",
+          "2027-07-09",
+          "2027-10-08"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "epone",
+      "name": "Épône",
+      "error": null,
+      "insee": "78217",
+      "matched_label": "Épône",
+      "matched_type": "municipality",
+      "query_used": "Épône",
+      "geocoder_fallback": false,
+      "hits_total": 17,
+      "sector_counts": {
+        "single": 5,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr",
+        "verre"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-10-23T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Jan,Apr,Jul,Oct Mo[4] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1972727,
+            "start_at": "2026-01-26T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-01-25",
+          "2027-04-26",
+          "2027-07-26",
+          "2027-10-25"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "ecquevilly",
+      "name": "Ecquevilly",
+      "error": null,
+      "insee": "78206",
+      "matched_label": "Ecquevilly",
+      "matched_type": "municipality",
+      "query_used": "Ecquevilly",
+      "geocoder_fallback": false,
+      "hits_total": 17,
+      "sector_counts": {
+        "single": 5,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr",
+        "verre"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-12-05T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Tu[1] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1963709,
+            "start_at": "2026-01-06T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-01-05",
+          "2027-02-02",
+          "2027-03-02",
+          "2027-04-06",
+          "2027-05-04",
+          "2027-06-01",
+          "2027-07-06",
+          "2027-08-03",
+          "2027-09-07",
+          "2027-10-05",
+          "2027-11-02",
+          "2027-12-07"
+        ],
+        "dates_count": 12
+      }
+    },
+    {
+      "id": "drocourt",
+      "name": "Drocourt",
+      "error": null,
+      "insee": "78202",
+      "matched_label": "Drocourt",
+      "matched_type": "municipality",
+      "query_used": "Drocourt",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-11-13T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Feb,May,Aug,Nov Mo[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1956197,
+            "start_at": "2026-02-09T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-02-08",
+          "2027-05-10",
+          "2027-08-09",
+          "2027-11-08"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "conflans",
+      "name": "Conflans-Ste-Honorine",
+      "error": null,
+      "insee": "78172",
+      "matched_label": "Conflans-Sainte-Honorine",
+      "matched_type": "municipality",
+      "query_used": "Conflans-Ste-Honorine",
+      "geocoder_fallback": false,
+      "hits_total": 18,
+      "sector_counts": {
+        "single": 6,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr",
+        "sapin",
+        "verre"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-10-18T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Oct We[3] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2129475,
+            "start_at": "2026-10-21T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-07-19T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Jul We[3] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2129474,
+            "start_at": "2026-07-15T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-04-19T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Apr We[3] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2129473,
+            "start_at": "2026-04-15T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-01-19T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Jan We[3] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2129472,
+            "start_at": "2026-01-21T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-01-20",
+          "2027-04-21",
+          "2027-07-21",
+          "2027-10-20"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "chapet",
+      "name": "Chapet",
+      "error": null,
+      "insee": "78140",
+      "matched_label": "Chapet",
+      "matched_type": "municipality",
+      "query_used": "Chapet",
+      "geocoder_fallback": false,
+      "hits_total": 17,
+      "sector_counts": {
+        "single": 5,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr",
+        "verre"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-12-19T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Mar,Jun,Sep,Dec Tu[3] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1971929,
+            "start_at": "2026-03-17T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-03-16",
+          "2027-06-15",
+          "2027-09-21",
+          "2027-12-21"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "chanteloup",
+      "name": "Chanteloup-les-Vignes",
+      "error": null,
+      "insee": "78138",
+      "matched_label": "Chanteloup-les-Vignes",
+      "matched_type": "municipality",
+      "query_used": "Chanteloup-les-Vignes",
+      "geocoder_fallback": false,
+      "hits_total": 15,
+      "sector_counts": {
+        "single": 3,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "emb",
+        "omr",
+        "verre"
+      ],
+      "encombrants": {
+        "found": true,
+        "resolved_via": "street_probe",
+        "probe_label": "Rue d'Andresy 78570 Chanteloup-les-Vignes",
+        "probe_address_id": "78138_0015",
+        "probe_attempts": 2,
+        "schedules_raw": [
+          {
+            "end_at": "2028-12-20T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "We[3] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1973401,
+            "start_at": "2026-01-21T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-01-20",
+          "2027-02-17",
+          "2027-03-17",
+          "2027-04-21",
+          "2027-05-19",
+          "2027-06-16",
+          "2027-07-21",
+          "2027-08-18",
+          "2027-09-15",
+          "2027-10-20",
+          "2027-11-17",
+          "2027-12-15"
+        ],
+        "dates_count": 12
+      },
+      "encombrants_previous_attempt": {
+        "found": false
+      }
+    },
+    {
+      "id": "carrieres",
+      "name": "Carrières-sous-Poissy",
+      "error": null,
+      "insee": "78123",
+      "matched_label": "Carrières-sous-Poissy",
+      "matched_type": "municipality",
+      "query_used": "Carrières-sous-Poissy",
+      "geocoder_fallback": false,
+      "hits_total": 17,
+      "sector_counts": {
+        "single": 5,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr",
+        "verre"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-11-17T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Feb,May,Sep,Nov Fr[3] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1973344,
+            "start_at": "2026-02-20T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-02-19",
+          "2027-05-21",
+          "2027-09-17",
+          "2027-11-19"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "buchelay",
+      "name": "Buchelay",
+      "error": null,
+      "insee": "78118",
+      "matched_label": "Buchelay",
+      "matched_type": "municipality",
+      "query_used": "Buchelay",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-12-19T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Mar,Jun,Sep,Dec Tu[3] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1973547,
+            "start_at": "2026-03-17T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-03-16",
+          "2027-06-15",
+          "2027-09-21",
+          "2027-12-21"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "brueil-vexin",
+      "name": "Brueil-en-Vexin",
+      "error": null,
+      "insee": "78113",
+      "matched_label": "Brueil-en-Vexin",
+      "matched_type": "municipality",
+      "query_used": "Brueil-en-Vexin",
+      "geocoder_fallback": false,
+      "hits_total": 17,
+      "sector_counts": {
+        "single": 5,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr",
+        "verre"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2027-08-30T00:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "2027 Aug 30 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2086233,
+            "start_at": "2027-08-30T00:00:00.000+00:00"
+          },
+          {
+            "end_at": "2027-08-09T00:00:00.000+00:00",
+            "schedule_type": "closed",
+            "opening_hours": "2027 Aug 09 off \"Fermeture\"",
+            "name": "Horaires de collecte",
+            "id": 2086232,
+            "start_at": "2027-08-09T00:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-11-13T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Nov Mo[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2086230,
+            "start_at": "2026-11-09T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-08-14T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Aug Mo[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2086229,
+            "start_at": "2026-08-10T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-05-08T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "May Mo[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2086228,
+            "start_at": "2026-05-11T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-02-14T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Feb Mo[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2086226,
+            "start_at": "2026-02-09T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-02-08",
+          "2027-05-10",
+          "2027-08-30",
+          "2027-11-08"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "breuil-bois",
+      "name": "Breuil-Bois-Robert",
+      "error": null,
+      "insee": "78104",
+      "matched_label": "Breuil-Bois-Robert",
+      "matched_type": "municipality",
+      "query_used": "Breuil-Bois-Robert",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-12-05T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Mar,Jun,Sep,Dec Tu[1] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1956305,
+            "start_at": "2026-03-03T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-03-02",
+          "2027-06-01",
+          "2027-09-07",
+          "2027-12-07"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "bouafle",
+      "name": "Bouafle",
+      "error": null,
+      "insee": "78090",
+      "matched_label": "Bouafle",
+      "matched_type": "municipality",
+      "query_used": "Bouafle",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-11-10T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Feb,May,Aug,Nov Fr[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1968615,
+            "start_at": "2026-02-13T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-02-12",
+          "2027-05-14",
+          "2027-08-13",
+          "2027-11-12"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "boinville",
+      "name": "Boinville-en-Mantois",
+      "error": null,
+      "insee": "78070",
+      "matched_label": "Boinville-en-Mantois",
+      "matched_type": "municipality",
+      "query_used": "Boinville-en-Mantois",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-10-11T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Jan,Apr,Jul,Oct We[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1956430,
+            "start_at": "2026-01-14T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-01-13",
+          "2027-04-14",
+          "2027-07-14",
+          "2027-10-13"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "aulnay",
+      "name": "Aulnay-sur-Mauldre",
+      "error": null,
+      "insee": "78033",
+      "matched_label": "Aulnay-sur-Mauldre",
+      "matched_type": "municipality",
+      "query_used": "Aulnay-sur-Mauldre",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-11-07T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Feb,May,Aug,Nov Tu[1] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1960621,
+            "start_at": "2026-02-03T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-02-02",
+          "2027-05-04",
+          "2027-08-03",
+          "2027-11-02"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "auffreville",
+      "name": "Auffreville-Brasseuil",
+      "error": null,
+      "insee": "78031",
+      "matched_label": "Auffreville-Brasseuil",
+      "matched_type": "municipality",
+      "query_used": "Auffreville-Brasseuil",
+      "geocoder_fallback": false,
+      "hits_total": 14,
+      "sector_counts": {
+        "single": 2,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "emb",
+        "omr"
+      ],
+      "encombrants": {
+        "found": false,
+        "resolved_via": "sector_only",
+        "probe_attempts": 8,
+        "note": "Encombrants existe uniquement sous forme de services sectorises (sectorization=multiple) meme au centroide de la commune. Le parent sectorise renvoye par l'API regroupe des centaines de sous-secteurs pour tout le territoire GPSEO (pas seulement cette commune), donc il est impossible d'en deduire un calendrier fiable sans une adresse exacte (numero de rue) fournie par l'utilisateur, comme le fait le widget officiel GPSEO."
+      },
+      "encombrants_previous_attempt": {
+        "found": false
+      }
+    },
+    {
+      "id": "aubergenville",
+      "name": "Aubergenville",
+      "error": null,
+      "insee": "78029",
+      "matched_label": "Aubergenville",
+      "matched_type": "municipality",
+      "query_used": "Aubergenville",
+      "geocoder_fallback": false,
+      "hits_total": 17,
+      "sector_counts": {
+        "single": 5,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr",
+        "verre"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-12-08T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Mar,Jun,Sep,Dec Fr[2] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1987777,
+            "start_at": "2026-03-13T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-03-12",
+          "2027-06-11",
+          "2027-09-10",
+          "2027-12-10"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "arnouville",
+      "name": "Arnouville-lès-Mantes",
+      "error": null,
+      "insee": "78020",
+      "matched_label": "Arnouville-lès-Mantes",
+      "matched_type": "municipality",
+      "query_used": "Arnouville-lès-Mantes",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-12-04T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Mar,Jun,Sep,Dec Mo[1] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 1956435,
+            "start_at": "2026-03-02T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-03-01",
+          "2027-06-07",
+          "2027-09-06",
+          "2027-12-06"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "andresy",
+      "name": "Andrésy",
+      "error": null,
+      "insee": "78015",
+      "matched_label": "Andrésy",
+      "matched_type": "municipality",
+      "query_used": "Andrésy",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "dv",
+        "emb",
+        "enc",
+        "omr"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-11-20T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Nov Mo[3] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2054623,
+            "start_at": "2026-11-16T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-09-18T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Sep Mo[3] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2054622,
+            "start_at": "2026-09-21T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-05-15T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "May Mo[3] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2054621,
+            "start_at": "2026-05-18T05:00:00.000+00:00"
+          },
+          {
+            "end_at": "2028-02-21T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Feb Mo[3] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2054620,
+            "start_at": "2026-02-16T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-02-15",
+          "2027-05-17",
+          "2027-09-20",
+          "2027-11-15"
+        ],
+        "dates_count": 4
+      }
+    },
+    {
+      "id": "acheres",
+      "name": "Achères",
+      "error": null,
+      "insee": "78005",
+      "matched_label": "Achères",
+      "matched_type": "municipality",
+      "query_used": "Achères",
+      "geocoder_fallback": false,
+      "hits_total": 16,
+      "sector_counts": {
+        "single": 4,
+        "multiple": 12
+      },
+      "sectorization_status": "both",
+      "waste_types_single": [
+        "emb",
+        "enc",
+        "omr",
+        "verre"
+      ],
+      "encombrants": {
+        "found": true,
+        "schedules_raw": [
+          {
+            "end_at": "2028-12-05T12:00:00.000+00:00",
+            "schedule_type": "regular",
+            "opening_hours": "Tu[1] 05:00-12:00",
+            "name": "Horaires de collecte",
+            "id": 2061802,
+            "start_at": "2026-01-06T05:00:00.000+00:00"
+          }
+        ],
+        "dates": [
+          "2027-01-05",
+          "2027-02-02",
+          "2027-03-02",
+          "2027-04-06",
+          "2027-05-04",
+          "2027-06-01",
+          "2027-07-06",
+          "2027-08-03",
+          "2027-09-07",
+          "2027-10-05",
+          "2027-11-02",
+          "2027-12-07"
+        ],
+        "dates_count": 12
+      }
+    }
+  ],
+  "updated_at": "2026-12-21T11:20:50.505688+00:00"
+}

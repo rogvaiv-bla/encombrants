@@ -1,0 +1,10 @@
+# Vercel publishes ONLY the files of the web page (allowlist).
+# Scripts, data sources, logs, the GPSEO site copy and the HACS reference stay out.
+/*
+!index.html
+!mentions-legales.html
+!carte-yvelines.svg
+!glossary.js
+!sector_catalog.js
+!sector_street_examples.js
+!vercel.json

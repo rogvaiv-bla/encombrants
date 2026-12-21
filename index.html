@@ -1,0 +1,2033 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carte des communes des Yvelines</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%8B%3C/text%3E%3C/svg%3E" />
+    <style>
+      * { box-sizing: border-box; }
+      html, body { width: 100%; height: 100%; margin: 0; }
+      body {
+        overflow: hidden;
+        background: #ffffff;
+        font-family: "Segoe UI", Arial, sans-serif;
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        height: 100dvh;
+      }
+      main {
+        display: grid;
+        flex: 1 1 auto;
+        min-height: 0;
+        padding: 4px 16px 12px;
+        overflow: hidden;
+      }
+      #map {
+        display: block;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        border: 0;
+        transform: translateX(0) scale(1);
+        transform-origin: center center;
+        transition: transform 520ms cubic-bezier(0.2, 0.75, 0.25, 1);
+        will-change: transform;
+      }
+
+      #address-search {
+        position: relative;
+        z-index: 9;
+        flex: 0 0 auto;
+        align-self: center;
+        width: min(760px, calc(100vw - 32px));
+        margin: 14px 16px 0;
+        padding: 14px;
+        border: 1px solid #e1e7ef;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.97);
+        box-shadow: 0 8px 26px rgba(15, 23, 42, 0.14);
+      }
+      .search-title-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+      }
+      #data-refresh { display: flex; align-items: center; gap: 8px; color: #64748b; font-size: 0.74rem; }
+      #refresh-button {
+        border: 1px solid #cbd5e1;
+        border-radius: 999px;
+        padding: 3px 10px;
+        background: #fff;
+        color: #1d4ed8;
+        font: inherit;
+        font-weight: 650;
+        cursor: pointer;
+      }
+      #refresh-button:hover { background: #eff6ff; }
+      #refresh-button.running { color: #92400e; border-color: #fcd34d; background: #fffbeb; }
+      #refresh-panel {
+        margin: 0 0 10px;
+        padding: 10px 12px;
+        border: 1px solid #dbe3ed;
+        border-radius: 10px;
+        background: #f8fafc;
+        font-size: 0.8rem;
+        color: #334155;
+      }
+      #refresh-panel .refresh-intro { margin: 0 0 6px; }
+      #refresh-panel .refresh-option { display: flex; gap: 6px; align-items: flex-start; margin-bottom: 8px; }
+      #refresh-panel .refresh-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+      #refresh-panel .refresh-actions button {
+        border: 0; border-radius: 8px; padding: 6px 12px; font: inherit; font-weight: 650;
+        background: #2563eb; color: #fff; cursor: pointer;
+      }
+      #refresh-panel .refresh-actions button.secondary { background: #e2e8f0; color: #334155; }
+      #refresh-panel .refresh-actions button:disabled { opacity: 0.55; cursor: default; }
+      #refresh-progress { margin: 8px 0 0; font-weight: 600; }
+      #refresh-progress:empty { display: none; }
+      #refresh-progress.error { color: #b42318; }
+      #refresh-progress.success { color: #15803d; }
+      #refresh-output {
+        max-height: 180px; overflow: auto; margin: 6px 0 0; padding: 8px;
+        background: #0f172a; color: #e2e8f0; border-radius: 8px; font-size: 0.72rem; white-space: pre-wrap;
+      }
+      #address-search h1 {
+        margin: 0;
+        color: #102033;
+        font-size: 1rem;
+      }
+      .search-fields {
+        display: grid;
+        grid-template-columns: minmax(170px, 0.8fr) minmax(220px, 1.2fr) auto;
+        gap: 8px;
+      }
+      .search-fields input,
+      .search-fields button {
+        min-width: 0;
+        height: 42px;
+        border-radius: 9px;
+        font: inherit;
+      }
+      .search-fields input {
+        border: 1px solid #cbd5e1;
+        padding: 0 11px;
+        color: #102033;
+        background: #ffffff;
+      }
+      .search-fields input:focus {
+        outline: 2px solid #93c5fd;
+        border-color: #2563eb;
+      }
+      .search-fields button {
+        border: 0;
+        padding: 0 16px;
+        background: #2563eb;
+        color: #ffffff;
+        font-weight: 650;
+        cursor: pointer;
+      }
+      .search-fields button:hover { background: #1d4ed8; }
+      #search-help, #search-status {
+        margin: 7px 2px 0;
+        color: #64748b;
+        font-size: 0.76rem;
+      }
+      #search-status:empty { display: none; }
+      #site-notice { margin: 4px 2px 0; color: #94a3b8; font-size: 0.7rem; }
+      #site-notice a { color: #64748b; }
+      #search-status.error { color: #b42318; }
+      #address-suggestions {
+        position: absolute;
+        top: calc(100% - 8px);
+        left: 14px;
+        right: 14px;
+        display: none;
+        max-height: min(45vh, 320px);
+        overflow: auto;
+        padding: 5px;
+        border: 1px solid #dbe3ed;
+        border-radius: 10px;
+        background: #ffffff;
+        box-shadow: 0 12px 24px rgba(15, 23, 42, 0.16);
+      }
+      #address-suggestions.visible { display: grid; gap: 3px; }
+      .address-suggestion {
+        width: 100%;
+        border: 0;
+        border-radius: 7px;
+        padding: 9px 10px;
+        text-align: left;
+        color: #102033;
+        background: #ffffff;
+        cursor: pointer;
+      }
+      .address-suggestion:hover,
+      .address-suggestion:focus { background: #eff6ff; outline: none; }
+      .address-suggestion .suggestion-label { font-weight: 650; }
+      .address-suggestion .suggestion-meta {
+        display: block;
+        margin-top: 3px;
+        color: #64748b;
+        font-size: 0.75rem;
+      }
+
+      #sector-panel {
+        --panel-width: min(380px, 40vw);
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 100%;
+        width: var(--panel-width);
+        background: #ffffff;
+        box-shadow: -8px 0 24px rgba(15, 23, 42, 0.15);
+        transform: translateX(100%);
+        transition: transform 420ms cubic-bezier(0.2, 0.75, 0.25, 1);
+        display: flex;
+        flex-direction: column;
+        z-index: 10;
+      }
+      #sector-panel.visible { transform: translateX(0); }
+      body.panel-open #map {
+        transform: translateX(calc(-1 * var(--panel-shift, 190px))) scale(0.78);
+      }
+
+      #sector-panel .panel-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 18px 18px 12px;
+        border-bottom: 1px solid #e5e9ef;
+      }
+      #sector-panel h2 { margin: 0; font-size: 1.25rem; color: #102033; }
+      #sector-panel .panel-sub { margin: 4px 0 0; font-size: 0.82rem; color: #5f6f82; }
+      #sector-panel .close-btn {
+        border: 0;
+        background: #f1f4f8;
+        color: #5f6f82;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 1rem;
+        line-height: 1;
+      }
+      #sector-panel .close-btn:hover { background: #e5e9ef; }
+
+      #sector-list {
+        flex: 1;
+        overflow-y: auto;
+        padding: 12px 14px;
+        display: grid;
+        gap: 10px;
+      }
+
+      .sector-option {
+        display: block;
+        width: 100%;
+        text-align: left;
+        border: 1.5px solid #e5e9ef;
+        background: #f8fafc;
+        border-radius: 12px;
+        padding: 12px 14px;
+        cursor: default;
+        font: inherit;
+        color: inherit;
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+      .sector-option:hover { border-color: #cbd5e1; }
+      .sector-option.selected {
+        border-color: #2563eb;
+        background: #eaf1ff;
+      }
+      .sector-option .sector-label {
+        font-weight: 700;
+        color: #102033;
+        font-size: 0.92rem;
+      }
+      .sector-option .sector-date {
+        margin-top: 4px;
+        font-size: 0.82rem;
+        color: #2563eb;
+        font-weight: 600;
+      }
+      .sector-option .sector-date.none { color: #8b98a8; font-weight: 500; }
+      .sector-option .sector-streets {
+        margin-top: 8px;
+        font-size: 0.78rem;
+        color: #4d6178;
+      }
+      .sector-option .sector-street-list {
+        margin: 4px 0 0;
+        padding-left: 16px;
+      }
+      .sector-option .sector-street-list li { margin: 2px 0; }
+      .collection-date-group { display: grid; gap: 8px; }
+      .collection-date-title {
+        position: sticky;
+        top: -12px;
+        z-index: 1;
+        margin: 4px -2px 0;
+        padding: 8px 2px;
+        background: #ffffff;
+        color: #102033;
+        font-size: 1rem;
+        border-bottom: 1px solid #e5e9ef;
+      }
+      .neighborhood-group { display: grid; gap: 8px; }
+      .neighborhood-title {
+        margin: 8px 2px 0;
+        color: #334155;
+        font-size: 0.88rem;
+      }
+      .neighborhood-note {
+        margin: -5px 2px 2px;
+        color: #7b8795;
+        font-size: 0.72rem;
+      }
+
+      .panel-empty {
+        margin: 8px 14px;
+        padding: 14px;
+        border-radius: 12px;
+        background: #fff7ed;
+        border: 1px solid #fed7aa;
+        color: #7c4a12;
+        font-size: 0.86rem;
+        line-height: 1.4;
+      }
+      .panel-empty.error {
+        background: #fef2f2;
+        border-color: #fecaca;
+        color: #991b1b;
+      }
+      .collection-date-title .weekday { text-transform: capitalize; }
+      .collection-hours {
+        margin: -4px 2px 0;
+        color: #5f6f82;
+        font-size: 0.78rem;
+      }
+      .sector-option .sector-type {
+        display: inline-block;
+        margin-bottom: 3px;
+        padding: 1px 7px;
+        border-radius: 999px;
+        background: #e0ecff;
+        color: #1e40af;
+        font-size: 0.7rem;
+        font-weight: 650;
+      }
+      .sector-option .sector-type.collectif { background: #fef3c7; color: #92400e; }
+      .sector-option .sector-variant { color: #5f6f82; font-weight: 500; font-size: 0.8rem; }
+      .sector-option .sector-code { margin-top: 2px; color: #94a3b8; font-size: 0.68rem; font-family: ui-monospace, monospace; }
+      .sector-option .sector-next { margin-top: 6px; color: #2563eb; font-size: 0.8rem; font-weight: 600; }
+      .sector-filter-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 8px 10px;
+        border-radius: 10px;
+        background: #eff6ff;
+        color: #1e3a8a;
+        font-size: 0.82rem;
+      }
+      .sector-filter-bar button,
+      .link-button {
+        border: 0;
+        background: none;
+        color: #2563eb;
+        font: inherit;
+        font-weight: 650;
+        cursor: pointer;
+        padding: 0;
+      }
+      .panel-info {
+        margin: 4px 0 0;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: #f8fafc;
+        border: 1px solid #e5e9ef;
+        color: #334155;
+        font-size: 0.8rem;
+        line-height: 1.45;
+      }
+      .panel-info summary { cursor: pointer; font-weight: 650; color: #102033; }
+      .panel-info ul { margin: 6px 0 0; padding-left: 18px; }
+      .panel-info h4 { margin: 8px 0 2px; font-size: 0.8rem; }
+      .panel-source { margin: 4px 0 8px; color: #64748b; font-size: 0.74rem; line-height: 1.45; }
+      .panel-source a { color: #2563eb; }
+      #glossary-button {
+        border: 1px solid #cbd5e1; border-radius: 999px; padding: 3px 10px;
+        background: #fff; color: #334155; font: inherit; font-weight: 650; cursor: pointer;
+      }
+      #glossary-button:hover { background: #f1f5f9; }
+      #glossary-overlay {
+        position: fixed; inset: 0; z-index: 40;
+        display: grid; place-items: center;
+        background: rgba(15, 23, 42, 0.45); padding: 16px;
+      }
+      #glossary-overlay[hidden] { display: none; }
+      .glossary-dialog {
+        display: flex; flex-direction: column; gap: 10px;
+        width: min(720px, 100%); max-height: min(86dvh, 900px);
+        background: #fff; border-radius: 16px; padding: 16px 18px;
+        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.3);
+      }
+      .glossary-header { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+      .glossary-header h2 { margin: 0; color: #102033; font-size: 1.2rem; }
+      .glossary-header .lex-legend { display: block; margin-top: 2px; }
+      .glossary-close {
+        border: 0; background: #f1f4f8; color: #5f6f82; width: 30px; height: 30px;
+        border-radius: 50%; cursor: pointer; font-size: 1rem; flex: none;
+      }
+      #glossary-search {
+        height: 38px; border: 1px solid #cbd5e1; border-radius: 9px; padding: 0 11px; font: inherit;
+      }
+      #glossary-body { overflow-y: auto; padding-right: 4px; }
+      #glossary-body h3 {
+        margin: 14px 0 6px; color: #102033; font-size: 0.95rem;
+        border-bottom: 1px solid #e5e9ef; padding-bottom: 4px;
+      }
+      .lex-entry {
+        margin: 0 0 8px; padding: 9px 11px; border-radius: 10px;
+        border: 1px solid #e5e9ef; background: #f8fafc; color: #334155; font-size: 0.84rem; line-height: 1.45;
+        transition: box-shadow 0.3s ease, border-color 0.3s ease;
+      }
+      .lex-entry h4 { margin: 0 0 4px; color: #102033; font-size: 0.9rem; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+      .lex-entry p { margin: 0 0 4px; }
+      .lex-entry.lex-inconnu { background: #fffbeb; border-color: #fde68a; }
+      .lex-entry.lex-highlight { border-color: #2563eb; box-shadow: 0 0 0 3px #bfdbfe; }
+      .lex-status { font-size: 0.7rem; font-weight: 600; color: #64748b; background: #e2e8f0; border-radius: 999px; padding: 1px 7px; }
+      .lex-inconnu .lex-status { background: #fde68a; color: #92400e; }
+      .lex-hypothesis { color: #92400e; font-style: italic; }
+      .lex-meta { color: #64748b; font-size: 0.74rem; margin: 2px 0 0; }
+      button.term {
+        border: 0; padding: 0; margin: 0; background: none; font: inherit; color: inherit;
+        cursor: help; text-decoration: underline dotted #94a3b8; text-underline-offset: 3px;
+      }
+      button.term:hover { color: #1d4ed8; text-decoration-color: #1d4ed8; }
+      button.term.term-unknown { color: #b45309; text-decoration-color: #f59e0b; }
+      button.term.sector-type { text-decoration: none; }
+      .sector-option .sector-select {
+        display: block; margin-top: 8px; padding: 0; border: 0; background: none;
+        color: #2563eb; font: inherit; font-size: 0.8rem; font-weight: 650; cursor: pointer;
+      }
+      .sector-option .sector-select:hover { text-decoration: underline; }
+      .inline-term { margin-left: 4px; }
+      @media (max-width: 620px) {
+        #address-search { margin-top: 8px; padding: 10px; }
+        #address-search h1 { margin-bottom: 8px; }
+        .search-fields { grid-template-columns: 1fr auto; }
+        #search-locality { grid-column: 1 / -1; }
+        .search-fields button { grid-column: 2; grid-row: 2; }
+        main { padding: 0 8px; }
+        #sector-panel {
+          --panel-width: 100vw;
+          top: auto;
+          bottom: 0;
+          height: min(48dvh, 560px);
+        }
+        #sector-panel.visible { transform: translateY(0); }
+        #sector-panel { transform: translateY(100%); }
+        body.panel-open #map {
+          transform: translateY(-20dvh) scale(0.68);
+        }
+      }
+      #debug-log { position: fixed; left: 12px; bottom: 12px; z-index: 50; font: 12px/1.4 ui-monospace, Menlo, monospace; }
+      #debug-log .debug-toggle {
+        border: 1px solid #cbd5e1; border-radius: 999px; padding: 4px 10px;
+        background: #0f172a; color: #e2e8f0; font: inherit; cursor: pointer;
+      }
+      #debug-log .debug-toggle.has-problems { background: #7c2d12; }
+      #debug-log .debug-panel {
+        position: absolute; left: 0; bottom: 34px;
+        width: min(640px, calc(100vw - 24px)); max-height: 50vh; overflow: auto;
+        background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 8px;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      }
+      #debug-log .debug-actions { display: flex; gap: 6px; align-items: center; margin-bottom: 6px; }
+      #debug-log .debug-actions strong { margin-right: auto; }
+      #debug-log .debug-actions button { font: inherit; border: 0; border-radius: 6px; padding: 3px 8px; background: #334155; color: #fff; cursor: pointer; }
+      #debug-log .debug-entries { margin: 0; padding: 0; list-style: none; }
+      #debug-log .debug-entries li { padding: 2px 0; border-bottom: 1px solid #1e293b; white-space: pre-wrap; word-break: break-word; }
+      #debug-log .debug-debug { color: #94a3b8; }
+      #debug-log .debug-warn { color: #fcd34d; }
+      #debug-log .debug-error { color: #fca5a5; }
+      @media (prefers-reduced-motion: reduce) {
+        #map, #sector-panel { transition-duration: 1ms; }
+      }
+    </style>
+  </head>
+  <body>
+    <section id="address-search" aria-label="Recherche d'adresse">
+      <div class="search-title-row">
+        <h1>Rechercher une collecte d’encombrants</h1>
+        <div id="data-refresh">
+          <button id="glossary-button" type="button" aria-expanded="false" aria-controls="glossary-overlay">📖 Lexique</button>
+          <span id="data-date"></span>
+          <button id="refresh-button" type="button" hidden aria-expanded="false" aria-controls="refresh-panel">↻ Mettre à jour</button>
+        </div>
+      </div>
+      <div id="refresh-panel" hidden>
+        <p class="refresh-intro">Télécharge à nouveau les calendriers depuis l’API Publidata / GPSEO pour les 73 communes (3 à 5 minutes). La carte reste utilisable pendant ce temps.</p>
+        <label class="refresh-option"><input type="checkbox" id="refresh-streets" /> Ajouter aussi les exemples de rues des communes nouvellement reconnues (plus long)</label>
+        <div class="refresh-actions">
+          <button id="refresh-start" type="button">Lancer la mise à jour</button>
+          <button id="refresh-reload" type="button" hidden>Recharger la page</button>
+          <button id="refresh-close" type="button" class="secondary">Fermer</button>
+        </div>
+        <p id="refresh-progress" role="status" aria-live="polite"></p>
+        <details id="refresh-details" hidden>
+          <summary>Détails de l’exécution</summary>
+          <pre id="refresh-output"></pre>
+        </details>
+      </div>
+      <form id="address-search-form" autocomplete="off">
+        <div class="search-fields">
+          <input id="search-locality" name="locality" placeholder="Commune ou code postal" aria-label="Commune ou code postal" />
+          <input id="search-address" name="address" placeholder="Numéro et nom de rue" aria-label="Numéro et nom de rue" />
+          <button id="search-submit" type="submit">Rechercher</button>
+        </div>
+        <p id="search-help">Saisissez une commune, un code postal et/ou une adresse. Choisissez une suggestion pour vérifier le bon numéro.</p>
+        <p id="site-notice">Site non officiel, sans lien avec GPSEO. Données : GPSEO via Publidata — en cas de doute, vérifiez sur <a href="https://infos-dechets.gpseo.fr/" target="_blank" rel="noopener">infos-dechets.gpseo.fr</a>. <a href="mentions-legales.html">Mentions légales</a></p>
+        <p id="search-status" role="status" aria-live="polite"></p>
+        <div id="address-suggestions" role="listbox" aria-label="Suggestions d'adresses"></div>
+      </form>
+    </section>
+
+    <main aria-label="Carte interactive des communes des Yvelines">
+      <object id="map" data="carte-yvelines.svg" type="image/svg+xml" aria-label="Carte interactive des 73 communes des Yvelines"></object>
+    </main>
+
+    <aside id="sector-panel" aria-labelledby="panel-commune-name">
+      <div class="panel-header">
+        <div>
+          <h2 id="panel-commune-name">Commune</h2>
+          <p class="panel-sub" id="panel-commune-sub" role="status" aria-live="polite">Choisissez votre secteur</p>
+        </div>
+        <button class="close-btn" id="panel-close" aria-label="Fermer">✕</button>
+      </div>
+      <div id="sector-list"></div>
+    </aside>
+
+    <div id="glossary-overlay" hidden>
+      <section class="glossary-dialog" role="dialog" aria-modal="true" aria-labelledby="glossary-title">
+        <header class="glossary-header">
+          <div>
+            <h2 id="glossary-title">Lexique</h2>
+            <p class="lex-meta">Les mots et codes de la carte, expliqués simplement.
+              <span class="lex-legend">✔ confirmé · ≈ déduit des données · ? à confirmer</span></p>
+          </div>
+          <button type="button" class="glossary-close" aria-label="Fermer le lexique">✕</button>
+        </header>
+        <input id="glossary-search" type="search" placeholder="Chercher un terme ou un code (ex. BAV, pavillons, VE)" aria-label="Chercher dans le lexique" />
+        <div id="glossary-body"></div>
+      </section>
+    </div>
+
+    <script src="glossary.js"></script>
+    <script src="sector_catalog.js"></script>
+    <script src="sector_street_examples.js"></script>
+    <script>
+      // ---- diagnostic log ------------------------------------------------------
+      // Always records the last 500 events in memory; warnings and errors also go
+      // to the browser console. Add ?debug=1 to the URL (remembered in this
+      // browser; ?debug=0 turns it off) to print every event and show the
+      // "Journal" panel with copy / download buttons. From the console:
+      // encLog.entries(), encLog.download(), encLog.show().
+      const appLog = (() => {
+        const LEVELS = { debug: 10, info: 20, warn: 30, error: 40 };
+        const MAX_ENTRIES = 500;
+        const entries = [];
+        const listeners = new Set();
+        const sessionId = Math.random().toString(36).slice(2, 10);
+        let debug = false;
+        try {
+          const flag = new URLSearchParams(location.search).get("debug");
+          if (flag !== null) localStorage.setItem("enc-debug", flag === "0" ? "0" : "1");
+          debug = localStorage.getItem("enc-debug") === "1";
+        } catch {
+          debug = new URLSearchParams(location.search).has("debug"); // storage blocked
+        }
+
+        function write(level, event, data) {
+          const entry = { t: new Date().toISOString(), level, event };
+          if (data !== undefined) entry.data = data;
+          entries.push(entry);
+          if (entries.length > MAX_ENTRIES) entries.shift();
+          if (debug || LEVELS[level] >= LEVELS.warn) {
+            const method = { debug: "debug", info: "info", warn: "warn", error: "error" }[level];
+            console[method](`[encombrants] ${event}`, data ?? "");
+          }
+          listeners.forEach((listener) => listener(entry));
+        }
+
+        function report() {
+          return {
+            session: sessionId,
+            created: new Date().toISOString(),
+            page: location.href,
+            userAgent: navigator.userAgent,
+            data: {
+              catalog_generated_at: window.SECTOR_CATALOG?.generated_at ?? null,
+              catalog_date_range: window.SECTOR_CATALOG?.date_range ?? null,
+              street_examples_generated_at: window.SECTOR_STREET_EXAMPLES?.generated_at ?? null,
+            },
+            entries: entries.slice(),
+          };
+        }
+
+        function download() {
+          const blob = new Blob([JSON.stringify(report(), null, 2)], { type: "application/json" });
+          const link = document.createElement("a");
+          link.href = URL.createObjectURL(blob);
+          link.download = `encombrants-journal-${new Date().toISOString().replace(/[:.]/g, "-")}.json`;
+          link.click();
+          setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+        }
+
+        return {
+          debug: (event, data) => write("debug", event, data),
+          info: (event, data) => write("info", event, data),
+          warn: (event, data) => write("warn", event, data),
+          error: (event, data) => write("error", event, data),
+          entries: () => entries.slice(),
+          report,
+          download,
+          copy: () => navigator.clipboard?.writeText(JSON.stringify(report(), null, 2)),
+          clear: () => entries.splice(0),
+          onEntry: (listener) => listeners.add(listener),
+          isDebug: () => debug,
+          show: () => setupLogPanel(true),
+        };
+      })();
+      window.encLog = appLog;
+
+      function describeError(error) {
+        return error instanceof Error ? { name: error.name, message: error.message, stack: error.stack } : { message: String(error) };
+      }
+
+      window.addEventListener("error", (event) => {
+        if (event.target && event.target !== window) {
+          appLog.error("resource.load_failed", { tag: event.target.tagName, src: event.target.src || event.target.data });
+          return;
+        }
+        appLog.error("js.error", { message: event.message, source: event.filename, line: event.lineno, column: event.colno, stack: event.error?.stack });
+      }, true);
+      window.addEventListener("unhandledrejection", (event) => appLog.error("js.unhandled_rejection", describeError(event.reason)));
+
+      // fetch + JSON with timing; every API call goes through here.
+      async function fetchJson(kind, url) {
+        const started = performance.now();
+        appLog.debug(`${kind}.request`, { url: String(url) });
+        let response;
+        try {
+          response = await fetch(url);
+        } catch (error) {
+          appLog.error(`${kind}.network_error`, { url: String(url), ms: Math.round(performance.now() - started), ...describeError(error) });
+          throw new Error(`${kind === "geocoder" ? "Géocodage" : "Calendrier"} : le serveur Publidata est injoignable (réseau ?).`);
+        }
+        const ms = Math.round(performance.now() - started);
+        if (!response.ok) {
+          const body = await response.text().catch(() => "");
+          appLog.warn(`${kind}.http_error`, { url: String(url), status: response.status, ms, body: body.slice(0, 300) });
+          throw new Error(`${kind === "geocoder" ? "Géocodage" : "Calendrier"} : HTTP ${response.status}`);
+        }
+        let payload;
+        try {
+          payload = await response.json();
+        } catch (error) {
+          appLog.error(`${kind}.invalid_json`, { url: String(url), status: response.status, ms, ...describeError(error) });
+          throw new Error("Réponse inattendue du serveur Publidata.");
+        }
+        appLog[ms > 5000 ? "warn" : "debug"](`${kind}.response`, { status: response.status, ms });
+        return payload;
+      }
+
+      function setupLogPanel(open = false) {
+        let root = document.getElementById("debug-log");
+        if (!root) {
+          root = document.createElement("div");
+          root.id = "debug-log";
+          root.innerHTML = `
+            <button type="button" class="debug-toggle" aria-expanded="false">Journal <span class="debug-count">0</span></button>
+            <section class="debug-panel" hidden aria-label="Journal de diagnostic">
+              <div class="debug-actions">
+                <strong>Journal</strong>
+                <button type="button" data-action="copy">Copier</button>
+                <button type="button" data-action="download">Télécharger</button>
+                <button type="button" data-action="clear">Vider</button>
+              </div>
+              <ol class="debug-entries"></ol>
+            </section>`;
+          document.body.appendChild(root);
+          const toggle = root.querySelector(".debug-toggle");
+          const panelEl = root.querySelector(".debug-panel");
+          const list = root.querySelector(".debug-entries");
+          const count = root.querySelector(".debug-count");
+          const renderEntry = (entry) => {
+            const li = document.createElement("li");
+            li.className = `debug-${entry.level}`;
+            li.textContent = `${entry.t.slice(11, 23)} ${entry.level.toUpperCase()} ${entry.event}${entry.data !== undefined ? " " + JSON.stringify(entry.data) : ""}`;
+            list.prepend(li);
+            while (list.childElementCount > 500) list.lastElementChild.remove();
+          };
+          const refreshCount = () => {
+            const all = appLog.entries();
+            const problems = all.filter((e) => e.level === "warn" || e.level === "error").length;
+            count.textContent = problems ? `${all.length} · ${problems}⚠` : String(all.length);
+            toggle.classList.toggle("has-problems", problems > 0);
+          };
+          appLog.entries().forEach(renderEntry);
+          refreshCount();
+          appLog.onEntry((entry) => { renderEntry(entry); refreshCount(); });
+          toggle.addEventListener("click", (event) => {
+            event.stopPropagation();
+            panelEl.hidden = !panelEl.hidden;
+            toggle.setAttribute("aria-expanded", String(!panelEl.hidden));
+          });
+          root.addEventListener("click", (event) => {
+            event.stopPropagation();
+            const action = event.target.dataset?.action;
+            if (action === "copy") appLog.copy();
+            if (action === "download") appLog.download();
+            if (action === "clear") { appLog.clear(); list.replaceChildren(); refreshCount(); }
+          });
+        }
+        if (open) {
+          root.querySelector(".debug-panel").hidden = false;
+          root.querySelector(".debug-toggle").setAttribute("aria-expanded", "true");
+        }
+        return root;
+      }
+
+      const catalog = window.SECTOR_CATALOG || { commune_codes: {}, sectors_by_code: {} };
+      const streetExamples = window.SECTOR_STREET_EXAMPLES || { communes: {} };
+      const panel = document.getElementById("sector-panel");
+      const panelName = document.getElementById("panel-commune-name");
+      const panelSub = document.getElementById("panel-commune-sub");
+      const sectorList = document.getElementById("sector-list");
+      const searchForm = document.getElementById("address-search-form");
+      const localityInput = document.getElementById("search-locality");
+      const addressInput = document.getElementById("search-address");
+      const searchStatus = document.getElementById("search-status");
+      const suggestions = document.getElementById("address-suggestions");
+      const GEOCODER_URL = "https://api.publidata.io/v2/geocoder";
+      const SEARCH_URL = "https://api.publidata.io/v2/search";
+      const GPSEO_INSTANCE_ID = "1294";
+      const OFFICIAL_SOURCE_URL = "https://infos-dechets.gpseo.fr/";
+      // INSEE code -> commune id, for the 73 GPSEO communes (filters geocoder results).
+      const communeIdByInsee = new Map(
+        Object.entries(catalog.communes || {}).map(([id, commune]) => [commune.insee, id])
+      );
+      const mapObject = document.getElementById("map");
+      let suggestionTimer = null;
+      let geocoderRequestId = 0;
+      let liveSearchRequestId = 0;
+
+      // ---- startup diagnostics ---------------------------------------------------
+      (function logStartup() {
+        const today = new Date().toISOString().slice(0, 10);
+        if (!window.SECTOR_CATALOG) appLog.error("data.catalog_missing", { file: "sector_catalog.js" });
+        if (!window.SECTOR_STREET_EXAMPLES) appLog.warn("data.street_examples_missing", { file: "sector_street_examples.js" });
+        const codes = Object.values(catalog.commune_codes || {});
+        appLog.info("app.start", {
+          protocol: location.protocol,
+          catalog_generated_at: catalog.generated_at,
+          date_range: catalog.date_range,
+          communes: Object.keys(catalog.communes || {}).length,
+          communes_with_sectors: codes.filter(Boolean).length,
+          communes_with_commune_schedule: Object.keys(catalog.commune_schedules || {}).length,
+          street_examples_generated_at: streetExamples.generated_at,
+        });
+        if (!catalog.communes) appLog.warn("data.catalog_outdated_format", { hint: "rerun build_sector_catalog.py (no 'communes' list: address filter disabled)" });
+        const ageDays = catalog.generated_at ? Math.floor((Date.now() - Date.parse(catalog.generated_at)) / 86400000) : null;
+        const end = catalog.date_range?.end;
+        if (end && today > end) appLog.error("data.expired", { date_range_end: end, hint: "run refresh_data.py" });
+        else if (end && (Date.parse(end) - Date.parse(today)) / 86400000 < 45) appLog.warn("data.expiring_soon", { date_range_end: end });
+        if (ageDays !== null && ageDays > 90) appLog.warn("data.stale", { age_days: ageDays, hint: "run refresh_data.py" });
+        if (appLog.isDebug()) setupLogPanel();
+      })();
+
+      mapObject.addEventListener("load", () => appLog.debug("map.loaded", { svg: mapObject.data }));
+      mapObject.addEventListener("error", () => appLog.error("map.load_failed", { svg: mapObject.data }));
+
+      function updatePanelShift() {
+        if (window.matchMedia("(max-width: 620px)").matches) return;
+        const width = panel.getBoundingClientRect().width || Math.min(380, window.innerWidth * 0.4);
+        document.body.style.setProperty("--panel-shift", `${Math.round(width / 2)}px`);
+      }
+
+      // Talk to the SVG map with postMessage (contentDocument is blocked when
+      // the page is opened from file://, postMessage always works).
+      function postToMap(message) {
+        mapObject.contentWindow?.postMessage(message, "*");
+      }
+
+      function clearMapSelection() {
+        postToMap({ type: "clear-selection" });
+      }
+
+      function selectMapCommune(communeId) {
+        if (communeId) postToMap({ type: "select-commune", id: communeId });
+      }
+
+      function openPanel() {
+        updatePanelShift();
+        document.body.classList.add("panel-open");
+        panel.classList.add("visible");
+      }
+
+      function closePanel() {
+        panel.classList.remove("visible");
+        document.body.classList.remove("panel-open");
+        clearMapSelection();
+        liveSearchRequestId += 1;
+      }
+
+      function todayIso() {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, "0");
+        const day = String(now.getDate()).padStart(2, "0");
+        return `${year}-${month}-${day}`;
+      }
+
+      const longDateFormatter = new Intl.DateTimeFormat("fr-FR", {
+        weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
+      });
+
+      // "2027-01-12" -> "Mardi 12 janvier 2027"
+      function formatDate(iso) {
+        if (!iso) return "Date inconnue";
+        const text = longDateFormatter.format(new Date(isoToUtc(iso)));
+        return text.charAt(0).toUpperCase() + text.slice(1);
+      }
+
+      function formatDateShort(iso) {
+        if (!iso) return "date inconnue";
+        const [y, m, d] = iso.split("-");
+        return `${d}/${m}/${y}`;
+      }
+
+      function setSearchStatus(message, isError = false) {
+        searchStatus.textContent = message;
+        searchStatus.classList.toggle("error", isError);
+      }
+
+      function hideSuggestions() {
+        suggestions.replaceChildren();
+        suggestions.classList.remove("visible");
+      }
+
+      function getSearchQuery() {
+        return [addressInput.value.trim(), localityInput.value.trim()].filter(Boolean).join(", ");
+      }
+
+      async function geocodeQuery(query) {
+        const url = new URL(GEOCODER_URL);
+        url.searchParams.set("q", query);
+        url.searchParams.set("limit", "15");
+        url.searchParams.set("lookup", "publidata");
+        const payload = await fetchJson("geocoder", url);
+        const all = payload?.[0]?.data?.features || [];
+        if (!Array.isArray(payload)) appLog.warn("geocoder.unexpected_format", { keys: Object.keys(payload || {}) });
+        // Keep only addresses inside the 73 GPSEO communes.
+        const features = all.filter((feature) => communeIdByInsee.has(feature.properties?.citycode));
+        appLog.info("geocoder.results", {
+          query,
+          total: all.length,
+          kept: features.length,
+          ignored_outside_gpseo: [...new Set(all.filter((f) => !features.includes(f)).map((f) => f.properties?.citycode))],
+        });
+        return { features, ignored: all.length - features.length };
+      }
+
+      function noResultMessage(ignored) {
+        return ignored
+          ? "Aucune adresse trouvée dans les communes GPSEO (les résultats hors territoire sont masqués)."
+          : "Aucune adresse trouvée. Vérifiez la commune, le code postal et la rue.";
+      }
+
+      function suggestionTypeLabel(type) {
+        return {
+          housenumber: "Adresse avec numéro",
+          street: "Rue",
+          municipality: "Commune",
+        }[type] || "Résultat";
+      }
+
+      function showSuggestions(features) {
+        suggestions.replaceChildren();
+        features.forEach((feature) => {
+          const props = feature.properties || {};
+          if (!feature.geometry?.coordinates || !props.id) return;
+
+          const option = document.createElement("button");
+          option.type = "button";
+          option.className = "address-suggestion";
+          option.setAttribute("role", "option");
+
+          const name = document.createElement("span");
+          name.className = "suggestion-label";
+          name.textContent = props.label || props.name || "Adresse";
+          option.appendChild(name);
+
+          const meta = document.createElement("span");
+          meta.className = "suggestion-meta";
+          meta.textContent = `${suggestionTypeLabel(props.type)} · ${props.postcode || ""} ${props.city || ""}`.trim();
+          option.appendChild(meta);
+          option.addEventListener("click", () => {
+            addressInput.value = props.type === "housenumber"
+              ? props.name || props.label || ""
+              : addressInput.value.trim();
+            localityInput.value = [props.postcode, props.city].filter(Boolean).join(" ");
+            hideSuggestions();
+            loadAddressCalendar(feature);
+          });
+          suggestions.appendChild(option);
+        });
+
+        suggestions.classList.toggle("visible", suggestions.childElementCount > 0);
+      }
+
+      async function updateSuggestions() {
+        const query = getSearchQuery();
+        if (query.length < 3) {
+          hideSuggestions();
+          return;
+        }
+
+        const requestId = ++geocoderRequestId;
+        setSearchStatus("Recherche d’adresses…");
+        try {
+          const { features, ignored } = await geocodeQuery(query);
+          if (requestId !== geocoderRequestId) return;
+          showSuggestions(features);
+          setSearchStatus(features.length ? "Choisissez une adresse dans les suggestions." : noResultMessage(ignored));
+        } catch (error) {
+          if (requestId !== geocoderRequestId) return;
+          hideSuggestions();
+          setSearchStatus(error.message || "La recherche d’adresse a échoué.", true);
+        }
+      }
+
+      // ---- opening_hours parser (OSM-like syntax used by Publidata) ----------
+      // A schedule string is a list of ";"-separated clauses. Each clause may
+      // contain: years (2026, 2025-2027), a date range (2026 Jan 1-2026 Mar 31,
+      // Apr 1-Oct 31), explicit dates (2027 Jan 4,2027 Feb 1), months (Jan-Mar,Oct),
+      // ISO weeks (week 02-52/2), month days (1,15), weekdays (Mo-Fr, Tu[2],
+      // Th[1,3], Fr[-1]), times (ignored) and "off". Every day of the window is
+      // tested against all filters of a clause, so ranges and steps just work.
+      const MONTH_ABBR = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const WEEKDAY_ABBR = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
+      const MONTH_RE = "(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)";
+      const DAY_MS = 86400000;
+
+      function isoToUtc(iso) {
+        const [y, m, d] = iso.split("-").map(Number);
+        return Date.UTC(y, m - 1, d);
+      }
+
+      function utcToIso(time) {
+        return new Date(time).toISOString().slice(0, 10);
+      }
+
+      function isoWeekNumber(time) {
+        const date = new Date(time);
+        const weekday = date.getUTCDay() || 7;
+        date.setUTCDate(date.getUTCDate() + 4 - weekday);
+        const yearStart = Date.UTC(date.getUTCFullYear(), 0, 1);
+        return Math.ceil(((date.getTime() - yearStart) / DAY_MS + 1) / 7);
+      }
+
+      // "02-52/2,5" -> [2, 4, ..., 52, 5]; "1-15" -> [1..15]
+      function parseNumberList(text) {
+        const values = [];
+        for (const part of text.split(",")) {
+          const match = part.match(/^(-?\d+)(?:-(\d+))?(?:\/(\d+))?$/);
+          if (!match) return null;
+          const first = Number(match[1]);
+          const last = match[2] === undefined ? first : Number(match[2]);
+          const step = Number(match[3] || 1);
+          for (let value = first; value <= last; value += step) values.push(value);
+        }
+        return values;
+      }
+
+      // "Jan-Mar,Oct" -> [0, 1, 2, 9]
+      function parseMonthList(text) {
+        const months = [];
+        for (const part of text.split(",")) {
+          const [from, to] = part.split("-").map((name) => MONTH_ABBR.indexOf(name));
+          if (from < 0 || (to !== undefined && to < 0)) return null;
+          if (to === undefined) months.push(from);
+          else for (let m = from; m !== (to + 1) % 12; m = (m + 1) % 12) months.push(m);
+        }
+        return months;
+      }
+
+      // "Mo-Fr,Su" / "Tu[2]" / "Th[1,3]" / "Fr[-1]" -> [{ day, ordinals }]
+      function parseWeekdayList(text) {
+        const specs = [];
+        const re = /(Mo|Tu|We|Th|Fr|Sa|Su)(?:-(Mo|Tu|We|Th|Fr|Sa|Su))?(?:\[([^\]]+)\])?/g;
+        let consumed = "";
+        for (const match of text.matchAll(re)) {
+          consumed += match[0];
+          const ordinals = match[3] ? parseNumberList(match[3].replace(/\s+/g, "")) : null;
+          if (match[3] && !ordinals) return null;
+          const from = WEEKDAY_ABBR.indexOf(match[1]);
+          const to = match[2] ? WEEKDAY_ABBR.indexOf(match[2]) : from;
+          for (let day = from; ; day = (day + 1) % 7) {
+            specs.push({ day, ordinals });
+            if (day === to) break;
+          }
+        }
+        return consumed.replace(/,/g, "") === text.replace(/,/g, "") ? specs : null;
+      }
+
+      function parseClause(rawClause) {
+        let text = ` ${rawClause} `
+          .replace(/"[^"]*"/g, " ")
+          .replace(/\b([A-Z][a-z])\s+\[/g, "$1[")
+          .replace(/\[\s*/g, "[").replace(/\s*\]/g, "]")
+          .replace(/,\s+/g, ",");
+        const rule = { off: false, years: null, months: null, weeks: null, monthdays: null, weekdays: null, dates: null, range: null };
+
+        if (/\b(off|closed)\b/.test(text)) rule.off = true;
+        text = text.replace(/\b(off|closed|open)\b/g, " ").replace(/\d{1,2}:\d{2}-\d{1,2}:\d{2}(,\d{1,2}:\d{2}-\d{1,2}:\d{2})*/g, " ");
+
+        const rangeRe = new RegExp(`(?:(\\d{4}) )?${MONTH_RE} (\\d{1,2})-(?:(\\d{4}) )?${MONTH_RE} (\\d{1,2})`);
+        const rangeMatch = text.match(rangeRe);
+        if (rangeMatch) {
+          const [, y1, m1, d1, y2, m2, d2] = rangeMatch;
+          rule.range = {
+            from: { year: y1 ? Number(y1) : null, month: MONTH_ABBR.indexOf(m1), day: Number(d1) },
+            to: { year: y2 ? Number(y2) : (y1 ? Number(y1) : null), month: MONTH_ABBR.indexOf(m2), day: Number(d2) },
+          };
+          text = text.replace(rangeMatch[0], " ");
+        }
+
+        const explicit = [...text.matchAll(new RegExp(`(\\d{4}) ${MONTH_RE} (\\d{1,2})\\b`, "g"))];
+        if (explicit.length) {
+          rule.dates = new Set(explicit.map(([, y, m, d]) => utcToIso(Date.UTC(Number(y), MONTH_ABBR.indexOf(m), Number(d)))));
+          explicit.forEach((match) => { text = text.replace(match[0], " "); });
+        }
+
+        const tokens = text.split(/\s+/).filter((token) => token && token !== ",");
+        for (let index = 0; index < tokens.length; index += 1) {
+          const token = tokens[index];
+          if (token === "week") {
+            rule.weeks = parseNumberList(tokens[index + 1] || "");
+            if (!rule.weeks) return null;
+            index += 1;
+          } else if (/^\d{4}([-,]\d{4})*$/.test(token)) {
+            const parts = token.split(",").flatMap((part) => parseNumberList(part) || []);
+            rule.years = new Set(parts);
+          } else if (new RegExp(`^${MONTH_RE}`).test(token)) {
+            rule.months = parseMonthList(token);
+            if (!rule.months) return null;
+          } else if (/^(Mo|Tu|We|Th|Fr|Sa|Su)/.test(token)) {
+            rule.weekdays = parseWeekdayList(token);
+            if (!rule.weekdays) return null;
+          } else if (/^\d{1,2}([,-]\d{1,2})*$/.test(token)) {
+            rule.monthdays = parseNumberList(token);
+            if (!rule.monthdays) return null;
+          } else {
+            return null; // unknown syntax: better no date than a wrong date
+          }
+        }
+
+        const hasDayRule = rule.dates || rule.weekdays || rule.monthdays || rule.weeks || rule.range;
+        return hasDayRule ? rule : null;
+      }
+
+      function inRange(range, date) {
+        const year = date.getUTCFullYear();
+        const key = (y, m, d) => (y ?? year) * 10000 + m * 100 + d;
+        const current = key(year, date.getUTCMonth(), date.getUTCDate());
+        const from = key(range.from.year, range.from.month, range.from.day);
+        const to = key(range.to.year, range.to.month, range.to.day);
+        if (range.from.year === null && from > to) return current >= from || current <= to; // e.g. Nov 1-Feb 28
+        return current >= from && current <= to;
+      }
+
+      function clauseMatches(rule, time) {
+        const iso = utcToIso(time);
+        if (rule.dates) return rule.dates.has(iso);
+        const date = new Date(time);
+        const year = date.getUTCFullYear();
+        const month = date.getUTCMonth();
+        const day = date.getUTCDate();
+        if (rule.years && !rule.years.has(year)) return false;
+        if (rule.range && !inRange(rule.range, date)) return false;
+        if (rule.months && !rule.months.includes(month)) return false;
+        if (rule.weeks && !rule.weeks.includes(isoWeekNumber(time))) return false;
+        if (rule.monthdays && !rule.monthdays.includes(day)) return false;
+        if (rule.weekdays) {
+          const daysInMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+          const ok = rule.weekdays.some(({ day: weekday, ordinals }) => {
+            if (weekday !== date.getUTCDay()) return false;
+            if (!ordinals) return true;
+            return ordinals.some((n) => (n > 0 ? Math.ceil(day / 7) === n : Math.ceil((daysInMonth - day + 1) / 7) === -n));
+          });
+          if (!ok) return false;
+        }
+        return true;
+      }
+
+      // Returns { on, off, parsed }: days the schedule adds, days it removes
+      // ("off" clauses or closed schedules), and whether any clause was understood.
+      function parseScheduleDates(schedule, rangeStart, rangeEnd) {
+        const closedType = ["closed", "closing_exception"].includes(schedule.schedule_type);
+        const startIso = [rangeStart, schedule.start_at?.slice(0, 10)].filter(Boolean).sort().pop();
+        const endIso = [rangeEnd, schedule.end_at?.slice(0, 10)].filter(Boolean).sort()[0];
+        const result = { on: [], off: [], parsed: false };
+        const clauses = String(schedule.opening_hours || "").split(";").map((clause) => clause.trim()).filter(Boolean);
+        const rules = clauses.map(parseClause);
+        rules.forEach((rule, index) => {
+          if (!rule) appLog.warn("schedule.unparsed_clause", { clause: clauses[index], opening_hours: schedule.opening_hours });
+        });
+        if (!rules.some(Boolean)) return result;
+        result.parsed = true;
+
+        const on = new Set();
+        const off = new Set();
+        for (let time = isoToUtc(startIso); time <= isoToUtc(endIso); time += DAY_MS) {
+          for (const rule of rules) {
+            if (!rule || !clauseMatches(rule, time)) continue;
+            (rule.off || closedType ? off : on).add(utcToIso(time));
+          }
+        }
+        result.on = [...on].filter((date) => !off.has(date)).sort();
+        result.off = [...off].sort();
+        return result;
+      }
+
+      function getLiveCollectionDates(schedules) {
+        const start = todayIso();
+        const end = `${Number(start.slice(0, 4)) + 1}-12-31`;
+        const dates = new Set();
+        const excludedDates = new Set();
+        (schedules || []).forEach((schedule) => {
+          const { on, off } = parseScheduleDates(schedule, start, end);
+          on.forEach((date) => dates.add(date));
+          off.forEach((date) => excludedDates.add(date));
+        });
+        return [...dates].filter((date) => !excludedDates.has(date)).sort();
+      }
+
+      // ---- sector labels + lexique ------------------------------------------------
+      // GPSEO sector codes look like "coll.SectA1_avec_DV" or "indi.SectC".
+      // Every code part is looked up in glossary.js: known parts get a plain
+      // French label and link to their explanation; parts marked "inconnu" in
+      // the glossary, or absent from it, are shown with a "?". The raw code is
+      // always displayed too, so no information is lost.
+      const glossary = window.GLOSSARY || { categories: [], entries: [] };
+      if (!window.GLOSSARY) appLog.warn("data.glossary_missing", { file: "glossary.js" });
+      const glossaryById = new Map(glossary.entries.map((entry) => [entry.id, entry]));
+      const glossaryByCode = new Map();
+      glossary.entries.forEach((entry) => (entry.codes || []).forEach((code) => glossaryByCode.set(code.toLowerCase(), entry)));
+      const DEFAULT_SECTOR_NAME = "Secteur unique";
+
+      function lookupCode(token) {
+        return token ? glossaryByCode.get(String(token).toLowerCase()) || null : null;
+      }
+
+      function readableToken(token) {
+        return String(token || "").replace(/_/g, " ").trim();
+      }
+
+      // One code fragment -> { text, entry, unknown, raw }
+      function makeVariant(part) {
+        const full = lookupCode(part);
+        if (full) return { text: full.display || readableToken(part), entry: full, raw: part };
+        const [first, ...rest] = part.split("_");
+        const head = lookupCode(first);
+        if (head) {
+          return { text: [head.display || readableToken(first), readableToken(rest.join("_"))].filter(Boolean).join(" "), entry: head, raw: part };
+        }
+        return { text: readableToken(part), entry: null, unknown: true, raw: part };
+      }
+
+      function stripSectorPrefix(rawLabel) {
+        const match = String(rawLabel || "").match(/^Secteur ENC - [A-Z]{3}\.?(.*?) - #\d+/);
+        return match ? match[1] : String(rawLabel || "");
+      }
+
+      function humanizeSectorLabel(rawLabel) {
+        const code = stripSectorPrefix(rawLabel);
+        const result = {
+          code, type: null, typeLabel: null, typeEntry: null,
+          name: DEFAULT_SECTOR_NAME, nameEntry: null, variants: [],
+        };
+        const isSectorCode = (token) => /^[A-Z]{1,3}\d{0,2}$/.test(token);
+        const setName = (letters) => {
+          result.name = letters.length > 1 ? `Secteurs ${letters.join(", ")}` : `Secteur ${letters[0]}`;
+          result.nameEntry = lookupCode(letters[0]) || glossaryById.get("secteur-lettre") || null;
+        };
+
+        code.split(".").forEach((part, index) => {
+          if (index === 0 && /^coll/.test(part)) {
+            result.type = "collectif";
+            result.typeEntry = lookupCode("coll");
+            result.typeLabel = result.typeEntry?.display || "Habitat collectif";
+            part = part.replace(/^coll_?/, "");
+          } else if (index === 0 && /^indi/.test(part)) {
+            result.type = "individuel";
+            result.typeEntry = lookupCode("indi");
+            result.typeLabel = result.typeEntry?.display || "Pavillons";
+            part = part.replace(/^indi_?/, "");
+          }
+          const withDv = /_?avec_DV$/.test(part);
+          part = part.replace(/_?avec_DV$/, "");
+
+          if (part && /^sect/i.test(part)) {
+            const name = part.replace(/^sect_?/i, "");
+            const named = lookupCode(name);
+            const tokens = name.split("_");
+            const letters = [];
+            if (!named && tokens.length && isSectorCode(tokens[0])) letters.push(tokens.shift());
+            while (letters.length && tokens.length && /^[A-Z]\d?$/.test(tokens[0])) letters.push(tokens.shift()); // A_B_C_D
+            if (named && named.kind === "name") {
+              result.name = `Secteur ${name}`;
+              result.nameEntry = named;
+            } else if (named) {
+              if (named.id === "a-definir") {
+                result.name = named.display;
+                result.nameEntry = named;
+              } else {
+                result.variants.push(makeVariant(name));
+              }
+            } else if (letters.length) {
+              setName(letters);
+              if (tokens.length) result.variants.push(makeVariant(tokens.join("_")));
+            } else if (name) {
+              result.variants.push(makeVariant(name));
+            }
+          } else if (part) {
+            const entry = lookupCode(part);
+            if (entry && entry.kind === "variant") {
+              result.variants.push(makeVariant(part));
+            } else if (result.name === DEFAULT_SECTOR_NAME && (isSectorCode(part) || entry?.kind === "name")) {
+              setName([part]); // coll.C2, coll.VF1, VE, indi_GDV
+            } else {
+              result.variants.push(makeVariant(part));
+            }
+          }
+          if (withDv) result.variants.push(makeVariant("avec_DV"));
+        });
+
+        if (result.name === DEFAULT_SECTOR_NAME) result.nameEntry = glossaryById.get("secteur-unique") || null;
+        return result;
+      }
+
+      // ---- lexique panel -------------------------------------------------------------
+      const STATUS_LABELS = {
+        "confirmé": { icon: "✔", text: "confirmé" },
+        "déduit": { icon: "≈", text: "déduit des données" },
+        "inconnu": { icon: "?", text: "à confirmer" },
+      };
+      let glossaryUsage = null; // entry id -> Set(commune names); "unlisted" -> Map(raw code -> Set)
+
+      function computeGlossaryUsage() {
+        if (glossaryUsage) return glossaryUsage;
+        const communeByCode = new Map(
+          Object.entries(catalog.commune_codes || {}).filter(([, code]) => code).map(([id, code]) => [code, communeDisplayName(id)])
+        );
+        const byEntry = new Map();
+        const unlisted = new Map();
+        const add = (map, key, value) => {
+          if (!map.has(key)) map.set(key, new Set());
+          map.get(key).add(value);
+        };
+        Object.entries(catalog.sectors_by_code || {}).forEach(([code, sectors]) => {
+          const commune = communeByCode.get(code) || `code ${code} (commune non identifiée)`;
+          sectors.forEach((sector) => {
+            const info = humanizeSectorLabel(sector.label);
+            [info.typeEntry, info.nameEntry, ...info.variants.map((v) => v.entry)].forEach((entry) => entry && add(byEntry, entry.id, commune));
+            info.variants.filter((v) => v.unknown).forEach((v) => add(unlisted, v.raw, `${commune} (${sector.label})`));
+          });
+        });
+        glossaryUsage = { byEntry, unlisted };
+        if (unlisted.size) appLog.info("glossary.unlisted_codes", Object.fromEntries([...unlisted].map(([raw, where]) => [raw, [...where]])));
+        return glossaryUsage;
+      }
+
+      function renderGlossaryEntry(entry, usage) {
+        const article = document.createElement("article");
+        article.className = `lex-entry lex-${entry.status}`;
+        article.id = `lex-${entry.id}`;
+        const status = STATUS_LABELS[entry.status] || STATUS_LABELS["déduit"];
+
+        const header = document.createElement("h4");
+        header.textContent = entry.term + (entry.status === "inconnu" ? " ?" : "");
+        const chip = document.createElement("span");
+        chip.className = "lex-status";
+        chip.textContent = `${status.icon} ${status.text}`;
+        header.appendChild(chip);
+        article.appendChild(header);
+
+        const text = document.createElement("p");
+        text.textContent = entry.text;
+        article.appendChild(text);
+        if (entry.hypothesis) {
+          const hypothesis = document.createElement("p");
+          hypothesis.className = "lex-hypothesis";
+          hypothesis.textContent = `Hypothèse (non vérifiée) : ${entry.hypothesis}`;
+          article.appendChild(hypothesis);
+        }
+        const meta = [];
+        if (entry.codes?.length) meta.push(`Code${entry.codes.length > 1 ? "s" : ""} GPSEO : ${entry.codes.join(", ")}`);
+        const where = usage.byEntry.get(entry.id);
+        if (where?.size && entry.kind !== "term" && entry.id !== "secteur-lettre" && entry.id !== "secteur-unique") {
+          const names = [...where].sort((a, b) => a.localeCompare(b, "fr"));
+          meta.push(`Présent à : ${names.slice(0, 12).join(", ")}${names.length > 12 ? ` et ${names.length - 12} autre(s)` : ""}`);
+        }
+        if (entry.source) meta.push(`Source : ${entry.source}`);
+        if (meta.length) {
+          const metaEl = document.createElement("p");
+          metaEl.className = "lex-meta";
+          metaEl.textContent = meta.join(" · ");
+          article.appendChild(metaEl);
+        }
+        return article;
+      }
+
+      function renderGlossary(filter = "") {
+        const usage = computeGlossaryUsage();
+        const body = document.getElementById("glossary-body");
+        body.replaceChildren();
+        const needle = filter.trim().toLowerCase();
+        const matches = (entry) =>
+          !needle || [entry.term, entry.text, entry.hypothesis, ...(entry.codes || [])].join(" ").toLowerCase().includes(needle);
+
+        const categories = [...new Set([...(glossary.categories || []), ...glossary.entries.map((e) => e.category)])];
+        categories.forEach((category) => {
+          const entries = glossary.entries.filter((entry) => entry.category === category && matches(entry));
+          if (!entries.length) return;
+          const section = document.createElement("section");
+          const title = document.createElement("h3");
+          title.textContent = category;
+          section.appendChild(title);
+          entries.forEach((entry) => section.appendChild(renderGlossaryEntry(entry, usage)));
+          body.appendChild(section);
+        });
+
+        const unlisted = [...usage.unlisted].filter(([raw]) => !needle || raw.toLowerCase().includes(needle));
+        if (unlisted.length) {
+          const section = document.createElement("section");
+          section.id = "lex-unlisted";
+          const title = document.createElement("h3");
+          title.textContent = "Codes à identifier (absents du lexique) ?";
+          section.appendChild(title);
+          const intro = document.createElement("p");
+          intro.className = "lex-meta";
+          intro.textContent = "Codes trouvés dans les données GPSEO mais pas encore expliqués. Ajoutez-les dans glossary.js quand leur signification est connue.";
+          section.appendChild(intro);
+          unlisted.forEach(([raw, where]) => {
+            const article = document.createElement("article");
+            article.className = "lex-entry lex-inconnu";
+            const header = document.createElement("h4");
+            header.textContent = `${raw} ?`;
+            article.appendChild(header);
+            const meta = document.createElement("p");
+            meta.className = "lex-meta";
+            meta.textContent = `Vu dans : ${[...where].join(", ")}`;
+            article.appendChild(meta);
+            section.appendChild(article);
+          });
+          body.appendChild(section);
+        }
+        if (!body.childElementCount) {
+          const empty = document.createElement("p");
+          empty.className = "lex-meta";
+          empty.textContent = "Aucun terme ne correspond à cette recherche.";
+          body.appendChild(empty);
+        }
+      }
+
+      function openGlossary(entryId = null) {
+        const overlay = document.getElementById("glossary-overlay");
+        const search = document.getElementById("glossary-search");
+        search.value = "";
+        renderGlossary();
+        overlay.hidden = false;
+        document.getElementById("glossary-button").setAttribute("aria-expanded", "true");
+        appLog.info("glossary.open", { entry: entryId });
+        const target = entryId ? document.getElementById(entryId === "unlisted" ? "lex-unlisted" : `lex-${entryId}`) : null;
+        if (target) {
+          target.classList.add("lex-highlight");
+          target.scrollIntoView?.({ block: "start" });
+          setTimeout(() => target.classList.remove("lex-highlight"), 2500);
+        } else {
+          document.getElementById("glossary-body").scrollTop = 0;
+        }
+        (target ? overlay.querySelector(".glossary-close") : search).focus();
+      }
+
+      function closeGlossary() {
+        document.getElementById("glossary-overlay").hidden = true;
+        document.getElementById("glossary-button").setAttribute("aria-expanded", "false");
+      }
+
+      // Small inline button that opens the lexique on a term.
+      function termButton(text, entry, { unknown = false, className = "" } = {}) {
+        const isUnknown = unknown || entry?.status === "inconnu";
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `term ${className} ${isUnknown ? "term-unknown" : ""}`.trim();
+        button.textContent = isUnknown ? `${text} ?` : text;
+        button.title = entry
+          ? `${entry.term} — ${isUnknown ? "signification à confirmer" : "voir l’explication"}`
+          : "Code pas encore expliqué dans le lexique";
+        button.addEventListener("click", (event) => {
+          event.stopPropagation();
+          openGlossary(entry ? entry.id : "unlisted");
+        });
+        return button;
+      }
+
+      function hoursText(openingHoursList) {
+        const ranges = new Set();
+        (openingHoursList || []).forEach((text) => {
+          for (const match of String(text || "").matchAll(/(\d{1,2}):(\d{2})-(\d{1,2}):(\d{2})/g)) {
+            ranges.add(`${match[1].padStart(2, "0")}h${match[2] === "00" ? "" : match[2]} – ${match[3].padStart(2, "0")}h${match[4] === "00" ? "" : match[4]}`);
+          }
+        });
+        return ranges.size ? `Collecte entre ${[...ranges].join(" / ")}` : "";
+      }
+
+      function communeDisplayName(communeId, fallback) {
+        return catalog.communes?.[communeId]?.name || fallback || communeId;
+      }
+
+      function appendSource({ live = false } = {}) {
+        const box = document.createElement("p");
+        box.className = "panel-source";
+        const when = live
+          ? "chargé en direct"
+          : `données relevées le ${formatDateShort(String(catalog.generated_at || "").slice(0, 10))}`;
+        box.append(`Source : calendrier officiel GPSEO via Publidata (${when}). En cas de doute, vérifiez sur `);
+        const link = document.createElement("a");
+        link.href = OFFICIAL_SOURCE_URL;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = "infos-dechets.gpseo.fr";
+        box.append(link, ".");
+        sectorList.appendChild(box);
+      }
+
+      function createDateGroup(iso, hours) {
+        const dateGroup = document.createElement("section");
+        dateGroup.className = "collection-date-group";
+        const title = document.createElement("h3");
+        title.className = "collection-date-title";
+        title.textContent = iso ? formatDate(iso) : "Date indisponible";
+        dateGroup.appendChild(title);
+        if (hours) {
+          const hoursLine = document.createElement("p");
+          hoursLine.className = "collection-hours";
+          hoursLine.textContent = hours;
+          hoursLine.appendChild(termButton("ⓘ", glossaryById.get("creneau"), { className: "inline-term" }));
+          dateGroup.appendChild(hoursLine);
+        }
+        return dateGroup;
+      }
+
+      // ---- address (live) calendar --------------------------------------------
+      async function loadAddressCalendar(feature) {
+        const props = feature.properties || {};
+        const coordinates = feature.geometry?.coordinates || [];
+        if (coordinates.length < 2 || !props.id) {
+          appLog.warn("live.feature_without_coordinates", { properties: props });
+          setSearchStatus("L’adresse sélectionnée ne contient pas de coordonnées utilisables.", true);
+          return;
+        }
+        if (!communeIdByInsee.has(props.citycode)) {
+          appLog.info("live.outside_gpseo", { address: props.label, citycode: props.citycode });
+          setSearchStatus("Cette adresse n’est pas dans une des 73 communes de GPSEO.", true);
+          return;
+        }
+
+        const requestId = ++liveSearchRequestId;
+        const label = props.label || props.name || "Adresse sélectionnée";
+        panelName.textContent = label;
+        panelSub.textContent = "Chargement du calendrier depuis l’API GPSEO…";
+        sectorList.replaceChildren();
+        selectMapCommune(communeIdByInsee.get(props.citycode));
+        openPanel();
+        setSearchStatus("Chargement des prochaines collectes…");
+
+        const params = new URLSearchParams();
+        params.set("size", "999");
+        params.append("types[]", "Platform::Services::WasteCollection");
+        params.append("collection_modes[]", "truck");
+        params.append("instances[]", GPSEO_INSTANCE_ID);
+        // Publidata expects GeoJSON [lon, lat] in "lat"/"lon" (same as the Home Assistant source).
+        params.set("lat", String(coordinates[0]));
+        params.set("lon", String(coordinates[1]));
+        params.set("address_id", props.id);
+
+        try {
+          appLog.info("live.request", { address: label, address_id: props.id, citycode: props.citycode, type: props.type });
+          const payload = await fetchJson("search", `${SEARCH_URL}?${params.toString()}`);
+          if (requestId !== liveSearchRequestId) {
+            appLog.debug("live.discarded", { address_id: props.id, reason: "another selection happened meanwhile" });
+            return;
+          }
+          renderLiveCalendar(payload, feature);
+          setSearchStatus("Calendrier actualisé depuis Publidata / GPSEO.");
+        } catch (error) {
+          if (requestId !== liveSearchRequestId) return;
+          appLog.error("live.failed", { address_id: props.id, ...describeError(error) });
+          panelSub.textContent = "Impossible de charger le calendrier";
+          showPanelMessage(error.message || "La requête vers l’API GPSEO a échoué.", true);
+          setSearchStatus(error.message || "La requête vers l’API GPSEO a échoué.", true);
+        }
+      }
+
+      function showPanelMessage(message, isError = false) {
+        const box = document.createElement("div");
+        box.className = "panel-empty";
+        if (isError) box.classList.add("error");
+        box.textContent = message;
+        sectorList.appendChild(box);
+      }
+
+      function renderServiceInfo(hits) {
+        const accepted = new Set();
+        const rejected = new Set();
+        let requiresSubscription = false;
+        hits.forEach((hit) => {
+          const metas = hit._source?.metas || {};
+          (metas.accepted_waste || []).forEach((item) => accepted.add(item));
+          (metas.rejected_waste || []).forEach((item) => rejected.add(item));
+          if (metas.settings?.requires_subscription) requiresSubscription = true;
+        });
+
+        if (requiresSubscription) {
+          showPanelMessage("Selon GPSEO, ce service nécessite une inscription ou une prise de rendez-vous préalable.");
+        }
+        if (!accepted.size && !rejected.size) return;
+
+        const details = document.createElement("details");
+        details.className = "panel-info";
+        const summary = document.createElement("summary");
+        summary.textContent = "Ce qui est accepté / refusé";
+        details.appendChild(summary);
+        [["Acceptés", accepted], ["Refusés", rejected]].forEach(([title, items]) => {
+          if (!items.size) return;
+          const heading = document.createElement("h4");
+          heading.textContent = title;
+          const list = document.createElement("ul");
+          [...items].sort((a, b) => a.localeCompare(b, "fr")).forEach((item) => {
+            const li = document.createElement("li");
+            li.textContent = item;
+            list.appendChild(li);
+          });
+          details.append(heading, list);
+        });
+        sectorList.appendChild(details);
+      }
+
+      function renderLiveCalendar(payload, feature) {
+        sectorList.replaceChildren();
+        const allHits = payload?.hits?.hits || [];
+        const isEnc = (hit) => (hit._source?.metas?.garbage_types || []).includes("enc");
+        const encHits = allHits.filter((hit) => isEnc(hit) && hit._source?.metas?.sectorization === "single");
+        const addressType = feature.properties?.type;
+        panelSub.textContent = addressType === "housenumber"
+          ? "Résultat pour l’adresse exacte · calendrier chargé en direct"
+          : "Résultat pour ce point · choisissez de préférence une adresse avec numéro";
+
+        const encMultiple = allHits.filter((hit) => isEnc(hit) && hit._source?.metas?.sectorization === "multiple");
+        appLog.info("live.response", {
+          address_id: feature.properties?.id,
+          hits: allHits.length,
+          enc_single: encHits.map((hit) => hit._source?.name),
+          enc_multiple: encMultiple.length,
+        });
+        if (!payload?.hits) appLog.warn("search.unexpected_format", { keys: Object.keys(payload || {}) });
+
+        if (!encHits.length) {
+          const hasMultiple = encMultiple.length > 0;
+          appLog.warn(hasMultiple ? "live.no_single_sector" : "live.no_encombrants", { address_id: feature.properties?.id, type: feature.properties?.type });
+          showPanelMessage(
+            hasMultiple
+              ? "L’API signale un calendrier sectorisé mais n’a pas résolu un secteur unique pour ce point. Essayez une adresse avec numéro."
+              : "Aucune collecte d’encombrants n’a été renvoyée pour cette adresse."
+          );
+          appendSource({ live: true });
+          return;
+        }
+
+        const start = todayIso();
+        const end = `${Number(start.slice(0, 4)) + 1}-12-31`;
+        const byDate = new Map();
+        const unparsed = [];
+
+        encHits.forEach((hit) => {
+          const source = hit._source || {};
+          const schedules = source.schedules || [];
+          const dates = getLiveCollectionDates(schedules);
+          appLog.debug("live.sector_dates", { sector: source.name, schedules: schedules.map((x) => [x.schedule_type, x.opening_hours, x.start_at, x.end_at]), dates });
+          if (!dates.length) {
+            appLog.warn("live.no_dates_computed", { sector: source.name, schedules: schedules.map((x) => [x.schedule_type, x.opening_hours, x.start_at, x.end_at]) });
+            unparsed.push(source.name || "Secteur ENC");
+            return;
+          }
+          dates.forEach((date) => {
+            if (date < start || date > end) return;
+            if (!byDate.has(date)) byDate.set(date, []);
+            const items = byDate.get(date);
+            const label = source.name || "Secteur ENC";
+            if (!items.some((item) => item.label === label)) items.push({ label, schedules });
+          });
+        });
+
+        [...byDate.entries()].sort(([left], [right]) => left.localeCompare(right)).forEach(([date, items]) => {
+          const hours = hoursText(items.flatMap((item) => item.schedules.map((schedule) => schedule.opening_hours)));
+          const dateGroup = createDateGroup(date, hours);
+          items.forEach((item) => dateGroup.appendChild(createSectorCard(item.label)));
+          sectorList.appendChild(dateGroup);
+        });
+
+        if (!byDate.size && !unparsed.length) {
+          showPanelMessage("L’API n’a pas renvoyé de date future calculable pour cette adresse.");
+        }
+        if (unparsed.length) {
+          showPanelMessage(`Horaires reçus mais non convertis en dates : ${[...new Set(unparsed)].join(" ; ")}. Vérifiez sur le site officiel.`);
+        }
+        renderServiceInfo(allHits.filter(isEnc));
+        appendSource({ live: true });
+      }
+
+      // ---- commune (static) calendar ------------------------------------------
+      function createSectorCard(rawLabel, { examples = [], nextDate = null, onSelect = null } = {}) {
+        const info = humanizeSectorLabel(rawLabel);
+        const card = document.createElement("div");
+        card.className = "sector-option";
+
+        if (info.typeLabel) card.appendChild(termButton(info.typeLabel, info.typeEntry, { className: `sector-type ${info.type}` }));
+
+        const labelEl = document.createElement("div");
+        labelEl.className = "sector-label";
+        labelEl.appendChild(info.nameEntry ? termButton(info.name, info.nameEntry, { className: "term-name" }) : document.createTextNode(info.name));
+        info.variants.forEach((variant) => {
+          labelEl.append(" · ");
+          labelEl.appendChild(termButton(variant.text, variant.entry, { unknown: variant.unknown, className: "sector-variant" }));
+        });
+        card.appendChild(labelEl);
+
+        if (examples.length) {
+          const streets = document.createElement("div");
+          streets.className = "sector-streets";
+          streets.textContent = "Exemples de rues :";
+          const list = document.createElement("ul");
+          list.className = "sector-street-list";
+          examples.slice(0, 3).forEach((entry) => {
+            const li = document.createElement("li");
+            li.textContent = entry.street_label;
+            list.appendChild(li);
+          });
+          streets.appendChild(list);
+          card.appendChild(streets);
+        }
+        if (nextDate) {
+          const next = document.createElement("div");
+          next.className = "sector-next";
+          next.textContent = `Prochaine collecte : ${formatDate(nextDate)}`;
+          card.appendChild(next);
+        }
+        if (info.code) {
+          const codeEl = document.createElement("div");
+          codeEl.className = "sector-code";
+          codeEl.textContent = `Code GPSEO : ${info.code}`;
+          card.appendChild(codeEl);
+        }
+        if (onSelect) {
+          const select = document.createElement("button");
+          select.type = "button";
+          select.className = "sector-select";
+          select.textContent = "Voir toutes les dates de ce secteur →";
+          select.addEventListener("click", onSelect);
+          card.appendChild(select);
+        }
+        return card;
+      }
+
+      function renderCommuneSchedule(schedule) {
+        const upcoming = (schedule.dates || []).filter((date) => date >= todayIso());
+        panelSub.textContent = "Calendrier communal · relevé sur un point de la commune ";
+        panelSub.appendChild(termButton("ⓘ", glossaryById.get("calendrier-communal"), { className: "inline-term" }));
+
+        if (!upcoming.length) {
+          showPanelMessage("Aucune date future connue pour cette commune. Vérifiez avec une recherche par adresse.");
+        }
+        const hours = hoursText(schedule.opening_hours);
+        upcoming.forEach((date) => sectorList.appendChild(createDateGroup(date, hours)));
+
+        if (upcoming.length) {
+          showPanelMessage(
+            "Ces dates ont été relevées pour un point de la commune" +
+              (schedule.probe_label ? ` (${schedule.probe_label})` : "") +
+              ". Si votre rue dépend d’un autre secteur, la recherche par adresse donne le calendrier exact."
+          );
+        }
+        appendSource();
+      }
+
+      function sectorExamples(communeId, sectorLabel) {
+        const neighborhoods = streetExamples.communes?.[communeId]?.neighborhoods || {};
+        const unique = new Map();
+        Object.values(neighborhoods).forEach((neighborhood) => {
+          (neighborhood.sectors?.[sectorLabel] || []).forEach((example) => unique.set(example.address_id, example));
+        });
+        return [...unique.values()];
+      }
+
+      function renderSectorDetail(communeId, code, sector) {
+        appLog.info("sector.detail", { commune: communeId, code, sector: sector.label });
+        sectorList.replaceChildren();
+        const info = humanizeSectorLabel(sector.label);
+        panelSub.textContent = `${info.typeLabel ? `${info.typeLabel} · ` : ""}${info.name}`;
+
+        const bar = document.createElement("div");
+        bar.className = "sector-filter-bar";
+        const text = document.createElement("span");
+        text.textContent = "Dates de ce secteur uniquement";
+        const back = document.createElement("button");
+        back.type = "button";
+        back.textContent = "← Tous les secteurs";
+        back.addEventListener("click", () => renderSectors(communeId, code));
+        bar.append(text, back);
+        sectorList.appendChild(bar);
+
+        sectorList.appendChild(createSectorCard(sector.label, { examples: sectorExamples(communeId, sector.label) }));
+
+        const upcoming = (sector.dates || []).filter((date) => date >= todayIso());
+        const hours = hoursText(sector.opening_hours);
+        if (!upcoming.length) showPanelMessage("Aucune date future connue pour ce secteur.");
+        upcoming.forEach((date) => sectorList.appendChild(createDateGroup(date, hours)));
+        appendSource();
+        sectorList.scrollTop = 0;
+      }
+
+      function renderSectors(communeId, code) {
+        panelName.textContent = communeDisplayName(communeId);
+        sectorList.replaceChildren();
+
+        const sectors = code ? catalog.sectors_by_code[code] || [] : [];
+        const neighborhoods = streetExamples.communes?.[communeId]?.neighborhoods || {};
+
+        const communeSchedule = catalog.commune_schedules?.[communeId];
+        if (!sectors.length && communeSchedule) {
+          renderCommuneSchedule(communeSchedule);
+          return;
+        }
+
+        if (!sectors.length) {
+          panelSub.textContent = "Calendrier par adresse uniquement ";
+          panelSub.appendChild(termButton("ⓘ", glossaryById.get("adresse-uniquement"), { className: "inline-term" }));
+          showPanelMessage(
+            "Dans cette commune, le calendrier des encombrants dépend de votre rue. Saisissez votre adresse (avec numéro) dans la recherche en haut pour obtenir les dates exactes."
+          );
+          appendSource();
+          return;
+        }
+
+        const today = todayIso();
+        panelSub.textContent = sectors.length > 1
+          ? `${sectors.length} secteurs — touchez un secteur pour ne voir que ses dates`
+          : "Un seul secteur pour la commune";
+
+        function neighborhoodsForSector(sectorLabel) {
+          const matches = [];
+          Object.values(neighborhoods).forEach((neighborhood) => {
+            const examples = neighborhood.sectors?.[sectorLabel];
+            if (examples) matches.push({ name: neighborhood.name, type: neighborhood.type, examples });
+          });
+          return matches;
+        }
+
+        const dateGroups = new Map();
+        const noDateSectors = [];
+        sectors.forEach((sector) => {
+          const upcomingDates = (sector.dates || []).filter((date) => date >= today);
+          if (!upcomingDates.length) {
+            noDateSectors.push(sector);
+            return;
+          }
+          upcomingDates.forEach((date) => {
+            if (!dateGroups.has(date)) dateGroups.set(date, new Map());
+            const groups = dateGroups.get(date);
+            const sectorNeighborhoods = neighborhoodsForSector(sector.label);
+            const groupsToRender = sectorNeighborhoods.length
+              ? sectorNeighborhoods
+              : [{ name: "Quartier non identifié", type: "unassigned", examples: [] }];
+            groupsToRender.forEach((neighborhood) => {
+              if (!groups.has(neighborhood.name)) groups.set(neighborhood.name, { type: neighborhood.type, sectors: new Map() });
+              const group = groups.get(neighborhood.name);
+              if (!group.sectors.has(sector.label)) group.sectors.set(sector.label, { sector, examples: neighborhood.examples });
+            });
+          });
+        });
+
+        const selectSector = (sector) => () => renderSectorDetail(communeId, code, sector);
+
+        [...dateGroups.entries()].sort(([left], [right]) => left.localeCompare(right)).forEach(([date, groups]) => {
+          const sectorsOfDay = [...groups.values()].flatMap((group) => [...group.sectors.values()].map((entry) => entry.sector));
+          const dateGroup = createDateGroup(date, hoursText(sectorsOfDay.flatMap((sector) => sector.opening_hours)));
+
+          [...groups.entries()].sort(([left], [right]) => left.localeCompare(right, "fr")).forEach(([name, neighborhood]) => {
+            const group = document.createElement("section");
+            group.className = "neighborhood-group";
+            const title = document.createElement("h4");
+            title.className = "neighborhood-title";
+            title.textContent = name;
+            group.appendChild(title);
+
+            const note = document.createElement("p");
+            note.className = "neighborhood-note";
+            note.textContent = neighborhood.type === "iris"
+              ? "Découpage statistique IRIS (pas nécessairement le nom local du quartier)"
+              : "Zone sans point de rue repère dans l’échantillon";
+            if (neighborhood.type === "iris") note.appendChild(termButton("ⓘ", glossaryById.get("iris"), { className: "inline-term" }));
+            group.appendChild(note);
+
+            [...neighborhood.sectors.values()].forEach(({ sector, examples }) => {
+              group.appendChild(createSectorCard(sector.label, { examples, onSelect: selectSector(sector) }));
+            });
+            dateGroup.appendChild(group);
+          });
+          sectorList.appendChild(dateGroup);
+        });
+
+        if (noDateSectors.length) {
+          const group = createDateGroup(null);
+          noDateSectors.forEach((sector) => {
+            group.appendChild(createSectorCard(sector.label, { examples: sectorExamples(communeId, sector.label) }));
+          });
+          sectorList.appendChild(group);
+        }
+        appendSource();
+      }
+
+      window.addEventListener("message", (event) => {
+        if (event.source !== mapObject.contentWindow) return;
+        appLog.debug("map.message", event.data);
+        if (event.data?.type === "commune-deselected") {
+          closePanel();
+          return;
+        }
+        if (event.data?.type !== "commune-selected") return;
+        liveSearchRequestId += 1; // drop any address calendar still loading
+        hideSuggestions();
+        const { id } = event.data;
+        const code = catalog.commune_codes?.[id] || null;
+        if (!catalog.communes?.[id]) appLog.warn("commune.unknown_id", { id, hint: "SVG id not in sector_catalog.json" });
+        appLog.info("commune.selected", {
+          id,
+          code,
+          mode: code ? "sectors" : catalog.commune_schedules?.[id] ? "commune_schedule" : "address_only",
+          has_street_examples: Boolean(streetExamples.communes?.[id]),
+        });
+        renderSectors(id, catalog.commune_codes[id] || null);
+        sectorList.scrollTop = 0;
+        openPanel();
+      });
+
+      function scheduleSuggestions() {
+        geocoderRequestId += 1;
+        window.clearTimeout(suggestionTimer);
+        suggestionTimer = window.setTimeout(updateSuggestions, 300);
+      }
+
+      localityInput.addEventListener("input", scheduleSuggestions);
+      addressInput.addEventListener("input", scheduleSuggestions);
+
+      searchForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        hideSuggestions();
+        const query = getSearchQuery();
+        if (query.length < 3) {
+          setSearchStatus("Saisissez au moins trois caractères pour rechercher.", true);
+          return;
+        }
+
+        const requestId = ++geocoderRequestId;
+        setSearchStatus("Recherche de l’adresse…");
+        try {
+          const { features, ignored } = await geocodeQuery(query);
+          if (requestId !== geocoderRequestId) return;
+          const numberedAddress = features.find((feature) => feature.properties?.type === "housenumber");
+          if (numberedAddress && /\d/.test(addressInput.value)) {
+            loadAddressCalendar(numberedAddress);
+            return;
+          }
+          showSuggestions(features);
+          if (features.length === 1) {
+            setSearchStatus("Vérifiez le résultat et sélectionnez-le pour charger le calendrier.");
+          } else if (features.length) {
+            setSearchStatus("Plusieurs résultats possibles : choisissez l’adresse ou la commune correspondante.");
+          } else {
+            setSearchStatus(noResultMessage(ignored), Boolean(ignored));
+          }
+        } catch (error) {
+          if (requestId !== geocoderRequestId) return;
+          setSearchStatus(error.message || "La recherche d’adresse a échoué.", true);
+        }
+      });
+
+      document.addEventListener("click", (event) => {
+        if (!event.target.closest("#address-search")) hideSuggestions();
+        if (!event.target.closest("#address-search, #sector-panel, #map")) closePanel();
+      });
+
+      document.getElementById("panel-close").addEventListener("click", () => {
+        closePanel();
+      });
+
+      // ---- data refresh (only when served by server.py) ---------------------------
+      const refreshButton = document.getElementById("refresh-button");
+      const refreshPanel = document.getElementById("refresh-panel");
+      const refreshStart = document.getElementById("refresh-start");
+      const refreshReload = document.getElementById("refresh-reload");
+      const refreshStreets = document.getElementById("refresh-streets");
+      const refreshProgress = document.getElementById("refresh-progress");
+      const refreshDetails = document.getElementById("refresh-details");
+      const refreshOutput = document.getElementById("refresh-output");
+      const REFRESH_STEPS = 4; // batch, retry, enrich, catalog (+1 with streets)
+      let refreshPollTimer = null;
+
+      function toggleRefreshPanel(open) {
+        refreshPanel.hidden = !open;
+        refreshButton.setAttribute("aria-expanded", String(open));
+      }
+
+      function setRefreshProgress(message, kind = "") {
+        refreshProgress.textContent = message;
+        refreshProgress.className = kind;
+      }
+
+      function renderRefreshStatus(status) {
+        const output = status.output || [];
+        refreshDetails.hidden = !output.length;
+        refreshOutput.textContent = output.slice(-120).join("\n");
+        refreshOutput.scrollTop = refreshOutput.scrollHeight;
+
+        if (status.running) {
+          const done = output.filter((line) => line.startsWith("=== ")).length;
+          const total = REFRESH_STEPS + (status.streets ? 1 : 0);
+          const minutes = Math.floor((Date.now() - Date.parse(status.started_at)) / 60000);
+          setRefreshProgress(`Mise à jour en cours… étape ${Math.max(done, 1)}/${total} (${status.step || "démarrage"}) · ${minutes} min`);
+          refreshButton.classList.add("running");
+          refreshButton.textContent = "↻ Mise à jour en cours…";
+          refreshStart.disabled = true;
+          refreshReload.hidden = true;
+          return;
+        }
+
+        refreshButton.classList.remove("running");
+        refreshButton.textContent = "↻ Mettre à jour";
+        refreshStart.disabled = false;
+        if (status.exit_code === 0) {
+          setRefreshProgress("Mise à jour terminée. Rechargez la page pour afficher les nouvelles données.", "success");
+          refreshReload.hidden = false;
+        } else if (status.exit_code !== null && status.exit_code !== undefined) {
+          setRefreshProgress(`La mise à jour a échoué (code ${status.exit_code}). Les anciennes données restent affichées. Détails : ${status.log_file}, run ${status.run_id}.`, "error");
+        }
+      }
+
+      async function pollRefresh() {
+        window.clearTimeout(refreshPollTimer);
+        try {
+          const response = await fetch("/api/refresh/status", { cache: "no-store" });
+          const status = await response.json();
+          renderRefreshStatus(status);
+          if (status.running) {
+            refreshPollTimer = window.setTimeout(pollRefresh, 2000);
+          } else if (status.run_id) {
+            appLog[status.exit_code === 0 ? "info" : "error"]("refresh.finished", { run_id: status.run_id, exit_code: status.exit_code, tail: (status.output || []).slice(-5) });
+          }
+        } catch (error) {
+          appLog.warn("refresh.poll_failed", describeError(error));
+          setRefreshProgress("Le serveur local ne répond plus (server.py arrêté ?).", "error");
+        }
+      }
+
+      async function startRefresh() {
+        refreshStart.disabled = true;
+        setRefreshProgress("Démarrage…");
+        try {
+          const response = await fetch("/api/refresh", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ streets: refreshStreets.checked }),
+          });
+          const status = await response.json().catch(() => ({}));
+          if (response.status === 202 || response.status === 409) {
+            appLog.info(response.status === 202 ? "refresh.started" : "refresh.already_running", { run_id: status.run_id, streets: status.streets });
+            renderRefreshStatus(status);
+            refreshPollTimer = window.setTimeout(pollRefresh, 1500);
+            return;
+          }
+          throw new Error(status.error || `HTTP ${response.status}`);
+        } catch (error) {
+          appLog.error("refresh.start_failed", describeError(error));
+          setRefreshProgress(`Impossible de lancer la mise à jour : ${error.message}`, "error");
+          refreshStart.disabled = false;
+        }
+      }
+
+      (async function initRefresh() {
+        const generated = String(catalog.generated_at || "").slice(0, 10);
+        document.getElementById("data-date").textContent = generated ? `Données du ${formatDateShort(generated)}` : "Données : date inconnue";
+        if (location.protocol === "file:") return;
+        try {
+          const response = await fetch("/api/refresh/status", { cache: "no-store" });
+          if (!response.ok || !(response.headers.get("Content-Type") || "").includes("json")) throw new Error(`HTTP ${response.status}`);
+          const status = await response.json();
+          refreshButton.hidden = false;
+          appLog.debug("refresh.available", { running: status.running, last_run: status.run_id });
+          if (status.running) {
+            toggleRefreshPanel(true);
+            renderRefreshStatus(status);
+            pollRefresh();
+          }
+        } catch {
+          appLog.debug("refresh.unavailable", { hint: "start the page with server.py to enable the refresh button" });
+          document.getElementById("data-date").title = "Pour mettre à jour depuis la page, lancez : .venv/bin/python server.py";
+        }
+      })();
+
+      document.getElementById("glossary-button").addEventListener("click", (event) => {
+        event.stopPropagation();
+        openGlossary();
+      });
+      document.querySelector("#glossary-overlay .glossary-close").addEventListener("click", closeGlossary);
+      document.getElementById("glossary-overlay").addEventListener("click", (event) => {
+        event.stopPropagation(); // keep the sector panel open behind the lexique
+        if (event.target.id === "glossary-overlay") closeGlossary();
+      });
+      document.getElementById("glossary-search").addEventListener("input", (event) => renderGlossary(event.target.value));
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !document.getElementById("glossary-overlay").hidden) closeGlossary();
+      });
+
+      refreshButton.addEventListener("click", () => toggleRefreshPanel(refreshPanel.hidden));
+      document.getElementById("refresh-close").addEventListener("click", () => toggleRefreshPanel(false));
+      refreshStart.addEventListener("click", startRefresh);
+      refreshReload.addEventListener("click", () => location.reload());
+
+      window.addEventListener("resize", updatePanelShift);
+    </script>
+  </body>
+</html>

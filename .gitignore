@@ -1,0 +1,17 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# local safety copies (history now lives in git)
+_backup_*/
+
+# runtime logs
+logs/
+
+# Sources HACS contenant des clés d’API tierces (bloquées par GitHub) — gardées en local
+hacs_waste_collection_schedule-master/custom_components/waste_collection_schedule/waste_collection_schedule/source/dunedin_govt_nz.py
+hacs_waste_collection_schedule-master/custom_components/waste_collection_schedule/waste_collection_schedule/source/codc_govt_nz.py

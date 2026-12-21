@@ -1,0 +1,164 @@
+======================================================================
+Classification Encombrants - 73 communes GPSEO
+======================================================================
+[ 1/73] Villennes-sur-Seine          -> mixte
+[ 2/73] Vert                         -> mixte
+[ 3/73] Vernouillet                  -> mixte
+[ 4/73] Verneuil-sur-Seine           -> mixte
+[ 5/73] Vaux-sur-Seine               -> mixte
+[ 6/73] Triel-sur-Seine              -> mixte
+[ 7/73] Tessancourt-sur-Aubette      -> mixte
+[ 8/73] Soindres                     -> mixte
+[ 9/73] St-Martin-La-Garenne         -> mixte
+[10/73] Sailly                       -> mixte
+[11/73] Rosny-sur-Seine              -> mixte
+[12/73] Rolleboise                   -> mixte
+[13/73] Porcheville                  -> mixte
+[14/73] Poissy                       -> mixte
+[15/73] Perdreauville                -> mixte
+[16/73] Orgeval                      -> mixte
+[17/73] Oinville-sur-Montcient       -> mixte
+[18/73] Nezel                        -> mixte
+[19/73] Mousseaux-sur-Seine          -> mixte
+[20/73] Morainvilliers               -> mixte
+[21/73] Montalet-le-Bois             -> mixte
+[22/73] Mézy-sur-Seine               -> sectorise
+[23/73] Mézières-sur-Seine           -> mixte
+[24/73] Meulan-en-Yvelines           -> sectorise
+[25/73] Mericourt                    -> mixte
+[26/73] Medan                        -> mixte
+[27/73] Mantes-la-Ville              -> mixte
+[28/73] Mantes-la-Jolie              -> mixte
+[29/73] Magnanville                  -> mixte
+[30/73] Limay                        -> mixte
+[31/73] Les-Mureaux                  -> mixte
+[32/73] Les-Alluets-le-Roi           -> sectorise
+[33/73] Le-Tertre-St-Denis           -> mixte
+[34/73] Lainville-En-Vexin           -> mixte
+[35/73] La Falaise                   -> mixte
+[36/73] Juziers                      -> mixte
+[37/73] Jumeauville                  -> mixte
+[38/73] Jouy-Mauvoisin               -> mixte
+[39/73] Jambville                    -> sectorise
+[40/73] Issou                        -> mixte
+[41/73] Hargeville                   -> mixte
+[42/73] Hardricourt                  -> mixte
+[43/73] Guitrancourt                 -> sectorise
+[44/73] Guerville                    -> mixte
+[45/73] Guernes                      -> mixte
+[46/73] Goussonville                 -> mixte
+[47/73] Gargenville                  -> sectorise
+[48/73] Gaillon-sur-Montcient        -> mixte
+[49/73] Fontenay-St-Père             -> sectorise
+[50/73] Fontenay-Mauvoisin           -> mixte
+[51/73] Follainville-Dennemont       -> sectorise
+[52/73] Flins-sur-Seine              -> mixte
+[53/73] Flacourt                     -> mixte
+[54/73] Favrieux                     -> mixte
+[55/73] Évecquemont                  -> mixte
+[56/73] Épône                        -> mixte
+[57/73] Ecquevilly                   -> mixte
+[58/73] Drocourt                     -> mixte
+[59/73] Conflans-Ste-Honorine        -> mixte
+[60/73] Chapet                       -> mixte
+[61/73] Chanteloup-les-Vignes        -> mixte
+[62/73] Carrières-sous-Poissy        -> mixte
+[63/73] Buchelay                     -> mixte
+[64/73] Brueil-en-Vexin              -> mixte
+[65/73] Breuil-Bois-Robert           -> mixte
+[66/73] Bouafle                      -> mixte
+[67/73] Boinville-en-Mantois         -> mixte
+[68/73] Aulnay-sur-Mauldre           -> mixte
+[69/73] Auffreville-Brasseuil        -> sectorise
+[70/73] Aubergenville                -> mixte
+[71/73] Arnouville-lès-Mantes        -> mixte
+[72/73] Andrésy                      -> mixte
+[73/73] Achères                      -> mixte
+
+======================================================================
+RESUME
+======================================================================
+Uniforme (une seule date pour toute la commune) : 0
+Mixte (date par defaut + exceptions sectorisees) : 64
+Sectorise (adresse exacte obligatoire)            : 9
+Aucune donnee enc trouvee                         : 0
+Erreurs                                           : 0
+
+Fichier genere : gpseo_encombrants_classification.json
+
+--- MIXTE (64) ---
+  - Villennes-sur-Seine
+  - Vert
+  - Vernouillet
+  - Verneuil-sur-Seine
+  - Vaux-sur-Seine
+  - Triel-sur-Seine
+  - Tessancourt-sur-Aubette
+  - Soindres
+  - St-Martin-La-Garenne
+  - Sailly
+  - Rosny-sur-Seine
+  - Rolleboise
+  - Porcheville
+  - Poissy
+  - Perdreauville
+  - Orgeval
+  - Oinville-sur-Montcient
+  - Nezel
+  - Mousseaux-sur-Seine
+  - Morainvilliers
+  - Montalet-le-Bois
+  - Mézières-sur-Seine
+  - Mericourt
+  - Medan
+  - Mantes-la-Ville
+  - Mantes-la-Jolie
+  - Magnanville
+  - Limay
+  - Les-Mureaux
+  - Le-Tertre-St-Denis
+  - Lainville-En-Vexin
+  - La Falaise
+  - Juziers
+  - Jumeauville
+  - Jouy-Mauvoisin
+  - Issou
+  - Hargeville
+  - Hardricourt
+  - Guerville
+  - Guernes
+  - Goussonville
+  - Gaillon-sur-Montcient
+  - Fontenay-Mauvoisin
+  - Flins-sur-Seine
+  - Flacourt
+  - Favrieux
+  - Évecquemont
+  - Épône
+  - Ecquevilly
+  - Drocourt
+  - Conflans-Ste-Honorine
+  - Chapet
+  - Chanteloup-les-Vignes
+  - Carrières-sous-Poissy
+  - Buchelay
+  - Brueil-en-Vexin
+  - Breuil-Bois-Robert
+  - Bouafle
+  - Boinville-en-Mantois
+  - Aulnay-sur-Mauldre
+  - Aubergenville
+  - Arnouville-lès-Mantes
+  - Andrésy
+  - Achères
+
+--- SECTORISE (9) ---
+  - Mézy-sur-Seine
+  - Meulan-en-Yvelines
+  - Les-Alluets-le-Roi
+  - Jambville
+  - Guitrancourt
+  - Gargenville
+  - Fontenay-St-Père
+  - Follainville-Dennemont
+  - Auffreville-Brasseuil
