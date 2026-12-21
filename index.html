@@ -7,6 +7,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%8B%3C/text%3E%3C/svg%3E" />
     <style>
       * { box-sizing: border-box; }
+      :root { --panel-width: min(380px, 40vw); }
       html, body { width: 100%; height: 100%; margin: 0; }
       body {
         overflow: hidden;
@@ -48,6 +49,15 @@
         border-radius: 16px;
         background: rgba(255, 255, 255, 0.97);
         box-shadow: 0 8px 26px rgba(15, 23, 42, 0.14);
+        container: search / inline-size;
+      }
+      /* With the commune panel open, keep the search card beside it, not under it. */
+      @media (min-width: 621px) {
+        body.panel-open #address-search {
+          align-self: flex-start;
+          width: min(760px, calc(100vw - var(--panel-width) - 32px));
+        }
+        body.panel-open #site-notice { padding-right: calc(var(--panel-width) + 16px); }
       }
       .search-title-row {
         display: flex;
@@ -132,14 +142,42 @@
         cursor: pointer;
       }
       .search-fields button:hover { background: #1d4ed8; }
+      @container search (max-width: 660px) {
+        .search-fields { grid-template-columns: 1fr auto; }
+        #search-locality { grid-column: 1 / -1; }
+        .search-fields button { grid-column: 2; grid-row: 2; }
+      }
       #search-help, #search-status {
         margin: 7px 2px 0;
         color: #64748b;
         font-size: 0.76rem;
       }
       #search-status:empty { display: none; }
-      #site-notice { margin: 4px 2px 0; color: #94a3b8; font-size: 0.7rem; }
+      #site-notice {
+        flex: 0 0 auto;
+        margin: 0;
+        padding: 0 16px 8px;
+        color: #94a3b8;
+        font-size: 0.7rem;
+        text-align: center;
+      }
       #site-notice a { color: #64748b; }
+      #map-hint {
+        position: fixed;
+        left: 50%;
+        bottom: 34px;
+        z-index: 5;
+        transform: translateX(-50%);
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.78);
+        color: #fff;
+        font-size: 0.78rem;
+        white-space: nowrap;
+        pointer-events: none;
+        transition: opacity 0.4s ease;
+      }
+      #map-hint.fade { opacity: 0; }
       #search-status.error { color: #b42318; }
       #address-suggestions {
         position: absolute;
@@ -177,7 +215,6 @@
       }
 
       #sector-panel {
-        --panel-width: min(380px, 40vw);
         position: fixed;
         top: 0;
         right: 0;
@@ -193,7 +230,7 @@
       }
       #sector-panel.visible { transform: translateX(0); }
       body.panel-open #map {
-        transform: translateX(calc(-1 * var(--panel-shift, 190px))) scale(0.78);
+        transform: translateX(calc(-1 * var(--panel-shift, 190px))) scale(var(--panel-scale, 0.78));
       }
 
       #sector-panel .panel-header {
@@ -224,6 +261,7 @@
         overflow-y: auto;
         padding: 12px 14px;
         display: grid;
+        align-content: start;
         gap: 10px;
       }
 
@@ -285,6 +323,7 @@
         color: #334155;
         font-size: 0.88rem;
       }
+      .neighborhood-note-top { margin: 0 2px; }
       .neighborhood-note {
         margin: -5px 2px 2px;
         color: #7b8795;
@@ -379,6 +418,7 @@
         background: #fff; border-radius: 16px; padding: 16px 18px;
         box-shadow: 0 20px 50px rgba(15, 23, 42, 0.3);
       }
+      .glossary-close:focus:not(:focus-visible) { outline: none; }
       .glossary-header { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
       .glossary-header h2 { margin: 0; color: #102033; font-size: 1.2rem; }
       .glossary-header .lex-legend { display: block; margin-top: 2px; }
@@ -421,23 +461,60 @@
       .sector-option .sector-select:hover { text-decoration: underline; }
       .inline-term { margin-left: 4px; }
       @media (max-width: 620px) {
-        #address-search { margin-top: 8px; padding: 10px; }
-        #address-search h1 { margin-bottom: 8px; }
-        .search-fields { grid-template-columns: 1fr auto; }
-        #search-locality { grid-column: 1 / -1; }
-        .search-fields button { grid-column: 2; grid-row: 2; }
-        main { padding: 0 8px; }
+        :root { --panel-width: 100vw; }
+        #address-search {
+          width: calc(100vw - 16px);
+          margin: 8px 8px 0;
+          padding: 10px 12px;
+          border-radius: 14px;
+        }
+        .search-title-row { margin-bottom: 8px; row-gap: 6px; }
+        #address-search h1 { font-size: 0.95rem; }
+        #search-help { display: none; }
+        .search-fields input,
+        .search-fields button { height: 40px; }
+        /* The map keeps a readable size and scrolls sideways. */
+        main {
+          display: block;
+          padding: 4px 0 0;
+          overflow-x: auto;
+          overflow-y: hidden;
+          overscroll-behavior-x: contain;
+          scrollbar-width: none;
+        }
+        main::-webkit-scrollbar { display: none; }
+        #map {
+          width: auto;
+          max-width: none;
+          height: 100%;
+          aspect-ratio: 1210 / 570;
+          transition: none;
+        }
+        body.panel-open #map { transform: none; }
         #sector-panel {
-          --panel-width: 100vw;
           top: auto;
           bottom: 0;
-          height: min(48dvh, 560px);
+          height: min(72dvh, 640px);
+          border-radius: 18px 18px 0 0;
+          box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.2);
+          transform: translateY(100%);
+        }
+        #sector-panel::before {
+          content: "";
+          align-self: center;
+          flex: none;
+          width: 40px;
+          height: 4px;
+          margin-top: 8px;
+          border-radius: 999px;
+          background: #cbd5e1;
         }
         #sector-panel.visible { transform: translateY(0); }
-        #sector-panel { transform: translateY(100%); }
-        body.panel-open #map {
-          transform: translateY(-20dvh) scale(0.68);
-        }
+        #sector-panel .panel-header { padding: 10px 16px 10px; }
+        #sector-panel .close-btn { width: 36px; height: 36px; flex: none; }
+        #site-notice { padding: 4px 12px 6px; font-size: 0.66rem; }
+        #glossary-overlay { padding: 8px; }
+        .glossary-dialog { max-height: calc(100dvh - 16px); padding: 14px; }
       }
       #debug-log { position: fixed; left: 12px; bottom: 12px; z-index: 50; font: 12px/1.4 ui-monospace, Menlo, monospace; }
       #debug-log .debug-toggle {
@@ -495,7 +572,6 @@
           <button id="search-submit" type="submit">Rechercher</button>
         </div>
         <p id="search-help">Saisissez une commune, un code postal et/ou une adresse. Choisissez une suggestion pour vérifier le bon numéro.</p>
-        <p id="site-notice">Site non officiel, sans lien avec GPSEO. Données : GPSEO via Publidata — en cas de doute, vérifiez sur <a href="https://infos-dechets.gpseo.fr/" target="_blank" rel="noopener">infos-dechets.gpseo.fr</a>. <a href="mentions-legales.html">Mentions légales</a></p>
         <p id="search-status" role="status" aria-live="polite"></p>
         <div id="address-suggestions" role="listbox" aria-label="Suggestions d'adresses"></div>
       </form>
@@ -504,6 +580,8 @@
     <main aria-label="Carte interactive des communes des Yvelines">
       <object id="map" data="carte-yvelines.svg" type="image/svg+xml" aria-label="Carte interactive des 73 communes des Yvelines"></object>
     </main>
+    <p id="map-hint" hidden aria-hidden="true">← Faites glisser la carte →</p>
+    <footer id="site-notice">Site non officiel, sans lien avec GPSEO. Données : GPSEO via Publidata — en cas de doute, vérifiez sur <a href="https://infos-dechets.gpseo.fr/" target="_blank" rel="noopener">infos-dechets.gpseo.fr</a>. <a href="mentions-legales.html">Mentions légales</a></footer>
 
     <aside id="sector-panel" aria-labelledby="panel-commune-name">
       <div class="panel-header">
@@ -526,7 +604,7 @@
           </div>
           <button type="button" class="glossary-close" aria-label="Fermer le lexique">✕</button>
         </header>
-        <input id="glossary-search" type="search" placeholder="Chercher un terme ou un code (ex. BAV, pavillons, VE)" aria-label="Chercher dans le lexique" />
+        <input id="glossary-search" type="search" placeholder="Chercher (ex. BAV, pavillons, VE)" aria-label="Chercher dans le lexique" />
         <div id="glossary-body"></div>
       </section>
     </div>
@@ -755,13 +833,46 @@
         if (appLog.isDebug()) setupLogPanel();
       })();
 
-      mapObject.addEventListener("load", () => appLog.debug("map.loaded", { svg: mapObject.data }));
+      mapObject.addEventListener("load", () => {
+        appLog.debug("map.loaded", { svg: mapObject.data });
+        centerMapScroll();
+      });
+
+      // On phones the map is wider than the screen: start centred and show a
+      // short "drag" hint until the user scrolls it once.
+      const mapScroller = document.querySelector("main");
+      let mapHintShown = false;
+      function centerMapScroll() {
+        const overflow = mapScroller.scrollWidth - mapScroller.clientWidth;
+        if (overflow <= 0) return;
+        mapScroller.scrollLeft = overflow / 2;
+        if (!mapHintShown) {
+          mapHintShown = true;
+          const hint = document.getElementById("map-hint");
+          hint.hidden = false;
+          const hide = () => {
+            hint.classList.add("fade");
+            setTimeout(() => { hint.hidden = true; }, 450);
+          };
+          setTimeout(() => mapScroller.addEventListener("scroll", hide, { once: true, passive: true }), 100);
+          setTimeout(hide, 6000);
+        }
+      }
+      let lastScrollableWidth = null;
+      window.addEventListener("resize", () => {
+        if (window.innerWidth === lastScrollableWidth) return;
+        lastScrollableWidth = window.innerWidth;
+        centerMapScroll();
+      });
       mapObject.addEventListener("error", () => appLog.error("map.load_failed", { svg: mapObject.data }));
 
       function updatePanelShift() {
         if (window.matchMedia("(max-width: 620px)").matches) return;
         const width = panel.getBoundingClientRect().width || Math.min(380, window.innerWidth * 0.4);
         document.body.style.setProperty("--panel-shift", `${Math.round(width / 2)}px`);
+        // Shrink the map just enough to fit in the space left of the panel.
+        const scale = Math.min(0.78, (window.innerWidth - width - 24) / Math.max(1, window.innerWidth - 32));
+        document.body.style.setProperty("--panel-scale", scale.toFixed(3));
       }
 
       // Talk to the SVG map with postMessage (contentDocument is blocked when
@@ -1369,7 +1480,9 @@
         } else {
           document.getElementById("glossary-body").scrollTop = 0;
         }
-        (target ? overlay.querySelector(".glossary-close") : search).focus();
+        // On touch screens, focusing the search field would pop up the keyboard.
+        const touch = window.matchMedia("(pointer: coarse)").matches;
+        (target || touch ? overlay.querySelector(".glossary-close") : search).focus();
       }
 
       function closeGlossary() {
@@ -1745,7 +1858,7 @@
 
         const today = todayIso();
         panelSub.textContent = sectors.length > 1
-          ? `${sectors.length} secteurs — touchez un secteur pour ne voir que ses dates`
+          ? `${sectors.length} secteurs — choisissez un secteur pour ne voir que ses dates`
           : "Un seul secteur pour la commune";
 
         function neighborhoodsForSector(sectorLabel) {
@@ -1782,6 +1895,16 @@
 
         const selectSector = (sector) => () => renderSectorDetail(communeId, code, sector);
 
+        // Explain the IRIS neighbourhood names once, not under every heading.
+        const usesIris = [...dateGroups.values()].some((groups) => [...groups.values()].some((group) => group.type === "iris"));
+        if (usesIris) {
+          const irisNote = document.createElement("p");
+          irisNote.className = "neighborhood-note neighborhood-note-top";
+          irisNote.textContent = "Les quartiers sont des zones statistiques IRIS (pas forcément le nom local du quartier).";
+          irisNote.appendChild(termButton("ⓘ", glossaryById.get("iris"), { className: "inline-term" }));
+          sectorList.appendChild(irisNote);
+        }
+
         [...dateGroups.entries()].sort(([left], [right]) => left.localeCompare(right)).forEach(([date, groups]) => {
           const sectorsOfDay = [...groups.values()].flatMap((group) => [...group.sectors.values()].map((entry) => entry.sector));
           const dateGroup = createDateGroup(date, hoursText(sectorsOfDay.flatMap((sector) => sector.opening_hours)));
@@ -1794,13 +1917,12 @@
             title.textContent = name;
             group.appendChild(title);
 
-            const note = document.createElement("p");
-            note.className = "neighborhood-note";
-            note.textContent = neighborhood.type === "iris"
-              ? "Découpage statistique IRIS (pas nécessairement le nom local du quartier)"
-              : "Zone sans point de rue repère dans l’échantillon";
-            if (neighborhood.type === "iris") note.appendChild(termButton("ⓘ", glossaryById.get("iris"), { className: "inline-term" }));
-            group.appendChild(note);
+            if (neighborhood.type !== "iris") {
+              const note = document.createElement("p");
+              note.className = "neighborhood-note";
+              note.textContent = "Zone sans point de rue repère dans l’échantillon";
+              group.appendChild(note);
+            }
 
             [...neighborhood.sectors.values()].forEach(({ sector, examples }) => {
               group.appendChild(createSectorCard(sector.label, { examples, onSelect: selectSector(sector) }));
