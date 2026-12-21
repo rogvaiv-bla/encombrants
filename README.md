@@ -6,6 +6,8 @@
 Une carte simple des 73 communes de Grand Paris Seine & Oise (Yvelines)<br>
 avec les prochaines dates officielles de ramassage des objets volumineux.
 
+### 👉 [encombrants.vercel.app](https://encombrants.vercel.app)
+
 <img src="harta%20html%20yvelines.png" alt="Carte des 73 communes de GPSEO, le long de la Seine" width="760">
 
 </div>
@@ -82,7 +84,7 @@ server.py                   petit serveur local avec le bouton de mise à jour
 
 Aucun framework et aucune étape de compilation : du HTML, du CSS et du JavaScript côté page, du Python pour les données. Le site publié ne contient que les fichiers de la page (voir `.vercelignore`).
 
-Les notes techniques détaillées (particularités de l'API, choix de conception, couverture commune par commune) sont dans [`CONTEXTE_PROIECT.md`](CONTEXTE_PROIECT.md), rédigé en roumain.
+Les notes techniques détaillées (particularités de l'API, choix de conception, couverture commune par commune) sont dans [`CONTEXTE_PROIECT.md`](CONTEXTE_PROIECT.md).
 
 ## Remerciements
 
